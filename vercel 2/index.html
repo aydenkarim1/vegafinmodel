@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HERD Ltd financial model: Ohm Stone and Hearth Stone, Nov 2026 to Jun 2031. Change the assumptions and see cash, profit and risks update.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2297%2073%201808%20600%22%20fill%3D%22%23111111%22%3E%0A%3Crect%20x%3D%2297%22%20y%3D%2273%22%20width%3D%22117%22%20height%3D%22597%22/%3E%0A%3Crect%20x%3D%22454%22%20y%3D%2273%22%20width%3D%22117%22%20height%3D%22597%22/%3E%0A%3Crect%20x%3D%22658%22%20y%3D%2273%22%20width%3D%22385%22%20height%3D%22105%22/%3E%0A%3Crect%20x%3D%22658%22%20y%3D%22308%22%20width%3D%22357%22%20height%3D%22102%22/%3E%0A%3Crect%20x%3D%22658%22%20y%3D%22567%22%20width%3D%22385%22%20height%3D%22103%22/%3E%0A%3Cpath%20d%3D%22M1125%2C73H1310C1405%2C73%201473%2C145%201473%2C240C1473%2C318%201428%2C378%201362%2C398C1412%2C408%201443%2C442%201443%2C482V620C1443%2C642%201456%2C660%201473%2C672H1350C1332%2C660%201320%2C640%201320%2C615V472C1320%2C436%201298%2C410%201262%2C410H1125V308H1285C1325%2C308%201357%2C280%201357%2C243C1357%2C206%201327%2C178%201290%2C178H1125Z%22/%3E%0A%3Cpath%20d%3D%22M1555%2C75H1725C1835%2C75%201905%2C170%201905%2C372C1905%2C575%201835%2C672%201730%2C672H1555V567H1690C1762%2C567%201800%2C502%201800%2C372C1800%2C244%201762%2C178%201695%2C178H1555Z%22/%3E%0A%3C/svg%3E%0A">
+<title>HERD financial model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the HERD research booklet: typewriter text, riso colour, black rules
+   IDEA   a risograph spread of the plan that recalculates as you move the levers
+   PICTURE the cash runway over a halftone field, with the 4.5 year plan underneath
+   COLOUR paper white, ink black, process magenta E6007E, cyan 00AEEF, yellow FFE14D
+   TYPE   HERD wordmark traced from the booklet; Space Mono, perfect-fourth scale 13/16/21/28/38/67
+   LAYOUT golden ratio for space: content to sidebar phi squared to 1, two-ups 61.8 to 38.2, spacing 8/13/21/34/55/89;
+          rule of thirds for focus: the hero number sits on the top-left third, figures in the right column */
+:root{color-scheme:only light;--bg:#fbfaf7;--ink:#111111;--mute:#5f5e5a;--line:#111111;--hair:#d9d7d1;--mag:#E6007E;--cyan:#00AEEF;--yel:#FFE14D;--neg:#d4006f;
+  --phi:1.618;--s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--s6:89px;--bar:55px;
+  --t0:12px;--t1:13px;--t2:16px;--t3:21px;--t4:28px;--t5:38px;--t6:67px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:calc(var(--bar) + var(--s3));scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:var(--t2)/1.6 "Space Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.barin{height:var(--bar);display:flex;align-items:center;gap:var(--s4)}
+.logo{display:block;flex:none;color:var(--ink)}
+.mark{display:block;height:26px;width:auto}
+.nav{display:flex;gap:var(--s2);flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:var(--t1);font-weight:700;color:var(--mute);text-decoration:none;white-space:nowrap;padding:var(--s1) 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a.on{color:var(--ink);border-bottom-color:var(--mag)}
+.seg{display:flex;border:2px solid var(--line);flex:none}
+.seg button{font:700 var(--t1) "Space Mono",monospace;min-height:36px;padding:0 var(--s2);border:0;border-right:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--mag);color:#fff}
+.xl{font:700 var(--t1) "Space Mono",monospace;min-height:36px;padding:0 var(--s2);border:2px solid var(--line);background:var(--yel);color:#111;cursor:pointer;flex:none}
+.xl:disabled{opacity:.55;cursor:not-allowed}
+/* hero: 61.8 / 38.2, number on the top-left third */
+.hero{padding:var(--s5) 0 var(--s4)}
+.heroin{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.kicker{color:var(--mag);font-size:var(--t1);font-weight:700;margin:0}
+.hnum{font:700 var(--t6)/1 "Space Mono",monospace;letter-spacing:-.05em;margin:var(--s2) 0 var(--s3);white-space:nowrap}
+.hnum small{display:block;font-size:var(--t1);letter-spacing:0;color:var(--mute);font-weight:400;margin-top:var(--s1)}
+.hnum.bad{color:var(--neg)}
+.finding{font-size:var(--t3);line-height:1.5;margin:0;max-width:46ch}
+.vchip{display:inline-flex;align-items:center;gap:var(--s1);margin-top:var(--s4);font:700 var(--t1) "Space Mono",monospace;padding:var(--s1) var(--s2);border:2px solid var(--line);color:var(--ink);text-decoration:none}
+.vchip.ok{background:var(--cyan)}.vchip.no{background:var(--mag);color:#fff}
+.vchip:hover{box-shadow:4px 4px 0 var(--ink)}
+.finding b{background:var(--yel);color:#111;padding:0 3px}
+.figs{display:grid;grid-template-columns:1fr;border-top:2px solid var(--line)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--s2);padding:var(--s1) 0 var(--s2);border-bottom:1px solid var(--hair)}
+.fg p{margin:0;grid-column:1}
+.fg b{grid-column:2;grid-row:1 / span 2;font:700 var(--t4)/1.1 "Space Mono",monospace;letter-spacing:-.04em;white-space:nowrap;text-align:right}
+.fg small{grid-column:1;color:var(--mute);font-size:var(--t0)}
+.fg.bad b{color:var(--neg)}
+/* body: content to sidebar = phi squared : 1 */
+.main{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,2.618fr);gap:var(--s5);align-items:start;padding-bottom:var(--s6)}
+.levers{border:2px solid var(--line);padding:var(--s1) var(--s3) var(--s3);position:sticky;top:calc(var(--bar) + var(--s3));max-height:calc(100vh - var(--bar) - var(--s4));overflow:auto;background:var(--bg)}
+.plate{margin-bottom:var(--s6)}
+.plate h2{font:700 var(--t4)/1.05 "Space Mono",monospace;letter-spacing:-.04em;margin:0;text-transform:uppercase;text-wrap:balance}
+.plate .sub{color:var(--mute);margin:var(--s1) 0 var(--s3);font-size:var(--t1);max-width:70ch}
+.head{display:flex;justify-content:space-between;align-items:end;gap:var(--s2);flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:var(--s2);margin-bottom:var(--s3)}
+.gold{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.gold>.plate{margin-bottom:0}
+.gold .head{flex-direction:column;align-items:flex-start;gap:var(--s1)}
+.goldwrap{margin-bottom:var(--s6)}
+.fig{position:relative;aspect-ratio:1.618/1;min-height:300px;max-height:560px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.levers h3{font:700 14px "Space Mono",monospace;margin:18px 0 4px;padding:2px 6px;background:var(--ink);color:var(--bg);display:inline-block;text-transform:uppercase}
+.f{margin:12px 0 2px}
+.f label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.f output{font-weight:700;white-space:nowrap;font-size:14px}
+.f.as label>span{box-shadow:inset 0 -7px 0 var(--yel)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:22px;margin-top:-10px;background:var(--mag);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:14px;height:20px;background:var(--mag);border:2px solid var(--ink);border-radius:0}
+select{width:100%;font:15px "Space Mono",monospace;min-height:40px;border:2px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);padding:0 8px;margin-top:4px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+.warn{color:var(--neg);font-weight:700}
+.reset{font:700 14px "Space Mono",monospace;width:100%;min-height:44px;margin-top:16px;border:2px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer}
+svg text{font:12px "Space Mono",monospace;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text.k{fill:var(--ink);font-weight:700}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tog button{font:700 12px "Space Mono",monospace;min-height:36px;padding:0 12px;border:2px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:line-through}
+.tog button i{width:12px;height:12px;border:1.5px solid var(--ink);opacity:.35}
+.tog button[aria-pressed=true]{color:var(--ink);text-decoration:none}
+.tog button[aria-pressed=true] i{opacity:1}
+.plan{margin-top:12px;border-top:2px solid var(--line)}
+.plan svg{display:block;width:100%}
+svg text.lane{fill:var(--mag);font-weight:700;font-size:11px;letter-spacing:.06em}
+svg text.in{stroke:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:12px;color:var(--mag);border-bottom:2px solid var(--line)}
+tr.k td{font-weight:700}
+td.neg{color:var(--neg)}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;font-size:13px}
+.track{height:18px;display:flex;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 6px)}
+.track i{display:block;height:100%}
+.bars .v{text-align:right;font-weight:700;white-space:nowrap}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--yel) 55%,var(--mag))}
+.tabs{display:flex;flex-wrap:wrap;border:2px solid var(--line);width:max-content;max-width:100%}
+.tabs button{font:700 12px "Space Mono",monospace;min-height:40px;padding:0 12px;border:0;border-right:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tor{display:grid;grid-template-columns:minmax(0,150px) auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px 8px;align-items:center;font-size:13px}
+.tor .bl,.tor .br{height:20px;position:relative}
+.tor .bl{border-right:2px solid var(--line);margin-right:-8px}
+.tor .bl i{position:absolute;right:0;top:0;bottom:0;background:var(--mag)}
+.tor .br i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan)}
+.tor .tv{white-space:nowrap;font-size:12px}
+.tor .tv.l{text-align:right}
+.tor .tv b{display:block}
+.tor .tv small{color:var(--mute)}
+.tag{font-size:11px;font-weight:700;padding:1px 5px;white-space:nowrap}
+.tag.t{background:var(--yel);color:#111}.tag.s{border:1px solid var(--line)}
+.alist td{white-space:normal;text-align:left;vertical-align:top;font-size:13px}
+a{color:inherit;text-decoration-color:var(--mag);text-decoration-thickness:2px;text-underline-offset:3px}
+.st td.h{color:var(--mag);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:16px;border-bottom:2px solid var(--line)}
+.st tr.sub td:first-child{padding-left:20px}
+.st tr.sub td{color:var(--mute)}
+.st tr.t td{font-weight:700;border-top:1px solid var(--line)}
+.st tr.k td{font-weight:700;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.st .hl{box-shadow:inset 0 -7px 0 var(--yel)}
+.st th:last-child,.st td:last-child{border-left:1px solid var(--hair)}
+.st td.h{border-left:0}
+.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.jump{display:none}
+.levers h4{font:700 12px "Space Mono",monospace;color:var(--mag);margin:14px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.tip{position:absolute;z-index:6;max-width:300px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:8px 10px;pointer-events:none}
+.tip b{display:block;color:var(--yel)}
+.plan{position:relative}
+.gfind{margin-top:14px;font-size:13px}
+.gfind label{font-weight:700;margin-right:8px}
+.gfind input{font:15px "Space Mono",monospace;min-height:40px;border:2px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);padding:0 8px;width:min(320px,100%)}
+#glist{margin-top:8px}
+#glist p{margin:4px 0;padding:6px 8px;border-left:4px solid var(--cyan)}
+#glist p b{display:block}
+.verdict{font:700 14px "Space Mono",monospace;padding:4px 10px;border:2px solid var(--line)}
+.verdict.ok{background:var(--cyan);color:#111}.verdict.no{background:var(--mag);color:#fff}
+.via{margin:0 0 8px;padding-left:2em;max-width:80ch}
+.via li{margin:0 0 8px}
+.via b{background:var(--yel);color:#111;padding:0 3px}
+.sh{font:700 15px "Space Mono",monospace;text-transform:uppercase;margin:26px 0 8px;letter-spacing:-.01em}
+.risk td,.risk th{white-space:normal;vertical-align:top;font-size:13px;text-align:left}
+.risk td:first-child{min-width:170px}
+.risk td.n,.risk th:nth-child(2),.risk th:nth-child(3),.risk th:nth-child(4){white-space:nowrap;text-align:right}
+.risk th{white-space:nowrap}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.checks .tag{flex:none;min-width:44px;text-align:center}
+.tag.ok{background:var(--cyan);color:#111}.tag.bad{background:var(--mag);color:#fff}
+.torh{font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase}
+.foot{color:var(--mute);font-size:12px;border-top:2px solid var(--line);padding-top:10px}
+.levers h3{font:700 var(--t1) "Space Mono",monospace;margin:var(--s3) 0 var(--s1);padding:2px 6px;background:var(--ink);color:var(--bg);display:inline-block;text-transform:uppercase}
+.levers h4{margin:var(--s2) 0 0}
+.f{margin:var(--s2) 0 2px}
+.verdict{font-size:var(--t1)}
+.vbox{border:2px solid var(--line);padding:var(--s3)}
+.vbox h3{font:700 var(--t1) "Space Mono",monospace;text-transform:uppercase;margin:0 0 var(--s1)}
+.sh{margin:var(--s5) 0 var(--s2)}
+.jump{display:none}
+.xt td{white-space:normal;vertical-align:top;font-size:13px;text-align:left}
+.xt td:last-child{white-space:nowrap;font-weight:700;text-align:right}
+.xt small{color:var(--mute)}
+.ipt td:nth-child(4){font-weight:700;white-space:nowrap;text-align:right}
+.ipt th:nth-child(4){text-align:right}
+.ipt td:last-child{font-weight:400;white-space:normal;text-align:left}
+.ipt th{text-align:left}
+.chosen{margin-top:var(--s4);border-color:var(--mag);border-width:3px}
+.chosen h3{color:var(--mag)}
+.chosen .via{margin-top:var(--s2)}
+@media(max-width:1240px){.nav{display:none}}
+@media(max-width:900px){
+  .heroin{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s3)}
+  .main{grid-template-columns:minmax(0,1fr)}.levers{position:static;max-height:none;order:2}.res{order:1}
+  .gold{grid-template-columns:minmax(0,1fr)}
+  .jump{display:block;position:fixed;right:var(--s2);bottom:var(--s2);z-index:15;font:700 var(--t1) "Space Mono",monospace;padding:var(--s2) var(--s3);background:var(--mag);color:#fff;border:2px solid var(--ink);text-decoration:none}
+}
+@media(max-width:600px){
+  :root{--t6:46px;--t4:22px;--t3:17px}
+  .barin{gap:var(--s2)}.xl{display:none!important}
+  .seg button{padding:0 6px;font-size:11px}
+  .hero{padding:var(--s4) 0 var(--s3)}
+  .figs{grid-template-columns:minmax(0,1fr)}
+  table{font-size:12px}th,td{padding:6px 4px}.st td:first-child{min-width:150px}
+  .tor{grid-template-columns:minmax(0,90px) auto minmax(0,1fr) minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:no-preference){.track i,.tor i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap barin">
+    <a class="logo" href="#top" aria-label="HERD, back to top"><svg class="mark" viewBox="97 73 1808 600" fill="currentColor" role="img" aria-label="HERD"><rect x="97" y="73" width="117" height="597"/>
+<rect x="454" y="73" width="117" height="597"/>
+<rect x="658" y="73" width="385" height="105"/>
+<rect x="658" y="308" width="357" height="102"/>
+<rect x="658" y="567" width="385" height="103"/>
+<path d="M1125,73H1310C1405,73 1473,145 1473,240C1473,318 1428,378 1362,398C1412,408 1443,442 1443,482V620C1443,642 1456,660 1473,672H1350C1332,660 1320,640 1320,615V472C1320,436 1298,410 1262,410H1125V308H1285C1325,308 1357,280 1357,243C1357,206 1327,178 1290,178H1125Z"/>
+<path d="M1555,75H1725C1835,75 1905,170 1905,372C1905,575 1835,672 1730,672H1555V567H1690C1762,567 1800,502 1800,372C1800,244 1762,178 1695,178H1555Z"/></svg></a>
+    <nav class="nav" aria-label="Sections"><a href="#cashflow">Cash flow</a><a href="#viable">Viability</a><a href="#financials">Financials</a><a href="#pricing">Pricing</a><a href="#drivers">Drivers</a><a href="#scenarios">Scenarios</a><a href="#assumptions">Assumptions</a></nav>
+    <div class="seg" role="group" aria-label="Scenario">
+      <button data-s="Worst" aria-pressed="false">Worst</button>
+      <button data-s="Average" aria-pressed="true">Average</button>
+      <button data-s="Best" aria-pressed="false">Best</button>
+      <button data-s="Larger SOM" aria-pressed="false">Larger SOM</button>
+    </div>
+    <button class="xl" id="xlbtn" type="button" hidden>Download Excel</button>
+  </div>
+</header>
+<section class="hero" id="top">
+  <div class="wrap heroin">
+    <div>
+      <p class="kicker" id="scenlabel">Average case</p>
+      <p class="hnum" id="hero">£0<small>cash at June 2031</small></p>
+      <p class="finding" id="finding"></p>
+      <a class="vchip" id="vchip" href="#viable"></a>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap main">
+    <aside class="levers" id="levers" aria-label="Change the assumptions">
+      <h3>Sales</h3>
+      <h4>Ohm Stone</h4>
+      <div class="f as"><label for="pilO"><span>Pilots, lent free 2027</span><output id="o-pilO"></output></label><input type="range" id="pilO" min="0" max="60" step="1"></div>
+      <div class="f as"><label for="ohm1"><span data-yr="1">Sales yr 1</span><output id="o-ohm1"></output></label><input type="range" id="ohm1" min="0" max="400" step="1"></div>
+      <div class="f as"><label for="ohm2"><span data-yr="2">Sales yr 2</span><output id="o-ohm2"></output></label><input type="range" id="ohm2" min="0" max="600" step="1"></div>
+      <div class="f as"><label for="ohm3"><span data-yr="3">Sales yr 3</span><output id="o-ohm3"></output></label><input type="range" id="ohm3" min="0" max="800" step="1"></div>
+      <div class="f as"><label for="pOhm"><span>Price, ex VAT</span><output id="o-pOhm"></output></label><input type="range" id="pOhm" min="99" max="399" step="1"></div>
+      <h4>Hearth Stone B2B</h4>
+      <div class="f as"><label for="pilT"><span>Pilots, lent free 2027</span><output id="o-pilT"></output></label><input type="range" id="pilT" min="0" max="40" step="1"></div>
+      <div class="f as"><label for="ttb1"><span data-yr="1">Sales yr 1</span><output id="o-ttb1"></output></label><input type="range" id="ttb1" min="0" max="200" step="1"></div>
+      <div class="f as"><label for="ttb2"><span data-yr="2">Sales yr 2</span><output id="o-ttb2"></output></label><input type="range" id="ttb2" min="0" max="400" step="1"></div>
+      <div class="f as"><label for="ttb3"><span data-yr="3">Sales yr 3</span><output id="o-ttb3"></output></label><input type="range" id="ttb3" min="0" max="600" step="1"></div>
+      <div class="f as"><label for="pTTB"><span>Price, ex VAT</span><output id="o-pTTB"></output></label><input type="range" id="pTTB" min="149" max="999" step="1"></div>
+      <h4>Hearth Stone home</h4>
+      <div class="f as"><label for="tth3"><span data-yr="3">Sales yr 3</span><output id="o-tth3"></output></label><input type="range" id="tth3" min="0" max="2000" step="10"></div>
+      <div class="f as"><label for="pTTH"><span>Price, ex VAT</span><output id="o-pTTH"></output></label><input type="range" id="pTTH" min="149" max="699" step="1"></div>
+      <h4>All products</h4>
+      <div class="f as"><label for="wtp"><span>Willingness to pay</span><output id="o-wtp"></output></label><input type="range" id="wtp" min="0.05" max="0.5" step="0.01"></div>
+      <div class="f as"><label for="ret"><span>Returns refunded</span><output id="o-ret"></output></label><input type="range" id="ret" min="0" max="0.4" step="0.01"></div>
+      <div class="f"><label for="war"><span>Warranty repairs</span><output id="o-war"></output></label><input type="range" id="war" min="0" max="0.15" step="0.005"></div>
+      <div class="f as"><label for="delay"><span>Launch</span><output id="o-delay"></output></label><input type="range" id="delay" min="0" max="12" step="1"></div>
+      <h4>Magazine</h4>
+      <div class="f"><label for="magP"><span>Price</span><output id="o-magP"></output></label><input type="range" id="magP" min="0" max="150" step="1"></div>
+      <div class="f as"><label for="mag1"><span data-yr="1">Sales yr 1</span><output id="o-mag1"></output></label><input type="range" id="mag1" min="0" max="500" step="5"></div>
+      <div class="f as"><label for="mag2"><span data-yr="2">Sales yr 2</span><output id="o-mag2"></output></label><input type="range" id="mag2" min="0" max="800" step="5"></div>
+      <div class="f as"><label for="mag3"><span data-yr="3">Sales yr 3</span><output id="o-mag3"></output></label><input type="range" id="mag3" min="0" max="1200" step="5"></div>
+      <div class="f as"><label for="magC"><span>Print and post</span><output id="o-magC"></output></label><input type="range" id="magC" min="0" max="80" step="1"></div>
+      <h4>Events</h4>
+      <div class="f as"><label for="tixPrice"><span>Ticket price</span><output id="o-tixPrice"></output></label><input type="range" id="tixPrice" min="0" max="50" step="1"></div>
+      <div class="f"><label for="tix"><span>Tickets sold</span><output id="o-tix"></output></label><input type="range" id="tix" min="0" max="150" step="1"></div>
+      <div class="f"><label for="evexp"><span>Event expenses</span><output id="o-evexp"></output></label><input type="range" id="evexp" min="0" max="2000" step="50"></div>
+      <h3>Costs</h3>
+      <div class="f"><label for="costX"><span>Unit cost: Ohm / Hearth Stone</span><output id="o-costX"></output></label><input type="range" id="costX" min="0.5" max="1.8" step="0.05"></div>
+      <div class="f"><label for="pct">International patent (PCT), Apr 2028</label><select id="pct"><option value="0">No: UK patent only</option><option value="4750">Yes: £4,750</option></select></div>
+      <div class="f"><label for="oneoffX"><span>Certification and one offs</span><output id="o-oneoffX"></output></label><input type="range" id="oneoffX" min="0.5" max="2" step="0.05"></div>
+      <div class="f as"><label for="cutOhm"><span>Sellers' cut</span><output id="o-cutOhm"></output></label><input type="range" id="cutOhm" min="0" max="0.5" step="0.01"></div>
+      <div class="f as"><label for="mktPlace"><span>CAC budget, placement</span><output id="o-mktPlace"></output></label><input type="range" id="mktPlace" min="0" max="30000" step="500"></div>
+      <div class="f as"><label for="cac"><span>CAC from launch</span><output id="o-cac"></output></label><input type="range" id="cac" min="0" max="150" step="1"></div>
+      <div class="f as"><label for="prpct"><span>Free via PR</span><output id="o-prpct"></output></label><input type="range" id="prpct" min="0" max="0.8" step="0.01"></div>
+      <div class="f as"><label for="rentAmt"><span>Makerversity rent</span><output id="o-rentAmt"></output></label><input type="range" id="rentAmt" min="0" max="3000" step="100"></div>
+      <div class="f"><label for="wsStart">Makerversity from</label><select id="wsStart"></select></div>
+      <div class="f as"><label for="rentMonths"><span>Makerversity months</span><output id="o-rentMonths"></output></label><input type="range" id="rentMonths" min="0" max="24" step="1"></div>
+      <h3>Team</h3>
+      <div class="f as"><label for="fsal"><span>Founder salary, each</span><output id="o-fsal"></output></label><input type="range" id="fsal" min="0" max="40000" step="1000"></div>
+      <div class="f"><label for="fstart">Founder salaries start</label><select id="fstart"></select></div>
+      <div class="f as"><label for="sal"><span>Optimisation hire</span><output id="o-sal"></output></label><input type="range" id="sal" min="0" max="60000" step="1000"></div>
+      <div class="f"><label for="hireStart">Hire starts</label><select id="hireStart"></select></div>
+      <h3>Cash timing</h3>
+      <div class="f"><label for="invM"><span>B2B invoices paid after</span><output id="o-invM"></output></label><input type="range" id="invM" min="0" max="6" step="1"></div>
+      <div class="f as"><label for="atw"><span>B2B via Access to Work</span><output id="o-atw"></output></label><input type="range" id="atw" min="0" max="1" step="0.05"></div>
+      <div class="f as"><label for="atwM"><span>Access to Work wait</span><output id="o-atwM"></output></label><input type="range" id="atwM" min="0" max="12" step="1"></div>
+      <div class="f as"><label for="sellM"><span>Sellers pay us after</span><output id="o-sellM"></output></label><input type="range" id="sellM" min="0" max="6" step="1"></div>
+      <h3>Giving</h3>
+      <div class="f as"><label for="donPct"><span>Donate</span><output id="o-donPct"></output></label><input type="range" id="donPct" min="0" max="0.3" step="0.01"></div>
+      <div class="f as"><label for="donBuf"><span>Only with at least</span><output id="o-donBuf"></output></label><input type="range" id="donBuf" min="0" max="200000" step="5000"></div>
+      <h3>Funding</h3>
+      <div class="f"><label for="bridge"><span>Pre-seed (SEIS)</span><output id="o-bridge"></output></label><input type="range" id="bridge" min="0" max="250000" step="5000"></div>
+      <div class="f"><label for="bridgeM">Pre-seed lands</label><select id="bridgeM"></select></div>
+      <div class="f"><label for="seis"><span>Seed (SEIS)</span><output id="o-seis"></output></label><input type="range" id="seis" min="0" max="250000" step="5000"></div>
+      <div class="f"><label for="seisM">Seed lands</label><select id="seisM"></select></div>
+      <div class="f as"><label for="grantX"><span>Grants, total</span><output id="o-grantX"></output></label><input type="range" id="grantX" min="0" max="3" step="0.1"></div>
+      <p class="note" id="capnote"></p>
+      <button class="reset" id="reset" type="button">Reset to the spreadsheet</button>
+      <p class="note">Yellow underline = a number the team set, not a published source.</p>
+    </aside>
+
+    <div class="res">
+      <section class="plate" aria-labelledby="h-cash" id="cashflow">
+        <div class="head"><h2 id="h-cash">Cash flow mapped with the 4.5 year plan</h2></div>
+        <div class="fig"><svg id="cash" role="img" aria-label="Monthly closing cash, Nov 2026 to Jun 2031"></svg></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Cash, month end</span><span><i style="background:var(--mag);height:2px"></i>Launch</span><span><i style="background:repeating-linear-gradient(90deg,var(--mute) 0 3px,transparent 3px 6px)"></i>Our own trading, before any grant or investment</span></div>
+        <div class="tog" id="lanetog" role="group" aria-label="Show on the plan">
+          <button data-l="Revenue" aria-pressed="true"><i style="background:linear-gradient(90deg,var(--mag) 33%,var(--cyan) 33% 66%,var(--yel) 66%)"></i>Revenue</button>
+          <button data-l="Funding" aria-pressed="true"><i style="background:var(--cyan)"></i>Funding</button>
+          <button data-l="Team" aria-pressed="true"><i style="background:var(--ink)"></i>Team</button>
+          <button data-l="Product" aria-pressed="true"><i style="background:var(--mag)"></i>Product</button>
+          <button data-l="Trials" aria-pressed="true"><i style="background:var(--bg)"></i>Trials</button>
+          <button data-l="CAC" aria-pressed="true"><i style="background:var(--yel)"></i>Customer acquisition</button>
+        </div>
+        <div class="plan"><svg id="plan" role="img" aria-label="Plan timeline, Nov 2026 to Jun 2031: revenue, funding, team, product, trials and marketing"></svg></div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="gfind"><label for="gq">Find a grant</label><input id="gq" type="search" placeholder="e.g. RNID, Dyson, Innovate" autocomplete="off"><div id="glist"></div></div>
+      </section>
+
+      <section class="plate" aria-labelledby="h-via" id="viable">
+        <div class="head"><h2 id="h-via">Is this viable?</h2><span class="verdict" id="verdict"></span></div>
+        <div class="gold">
+          <ol class="via" id="viapoints"></ol>
+          <div class="vbox" id="checks"><h3>Checks before the Excel export</h3><ul class="checks" id="checklist"></ul></div>
+        </div>
+        <h3 class="sh">What kills us, how early we'd know, what we'll do</h3>
+        <div class="scroll"><table class="risk" id="risktbl"></table></div>
+        <p class="note">Chance is the team's estimate. Extra money needed and cash at June 2031 are worked out live from your settings. Ranked by chance × extra money needed.</p>
+      </section>
+
+      <section class="plate" aria-labelledby="h-year" id="financials">
+        <div class="head"><h2 id="h-year">Financial model</h2>
+          <div class="tabs" id="sttabs" role="group" aria-label="Statement">
+            <button data-t="sum" aria-pressed="true">Summary</button>
+            <button data-t="pl" aria-pressed="false">Profit and loss</button>
+            <button data-t="cf" aria-pressed="false">Cash flow</button>
+            <button data-t="bs" aria-pressed="false">Balance sheet</button>
+          </div></div>
+        <p class="sub" id="stsub"></p>
+        <div class="scroll"><table class="st" id="yeartbl"></table></div>
+        <p class="note" id="stnote">Monthly cash flow and every formula are in the spreadsheet. The download button at the top saves it with your settings.</p>
+      </section>
+
+      <div class="gold goldwrap">
+        <section class="plate" aria-labelledby="h-rev">
+          <div class="head"><h2 id="h-rev">Revenue</h2><span class="kicker">by product, after sellers’ cut and returns</span></div>
+          <div class="bars" id="revrows"></div>
+          <div class="legend"><span><i style="background:var(--mag)"></i>Ohm Stone</span><span><i style="background:var(--cyan)"></i>Hearth Stone B2B</span><span><i style="background:var(--yel)"></i>Hearth Stone home</span><span><i style="background:var(--ink)"></i>Tickets</span><span><i style="background:var(--mute)"></i>Magazine</span></div>
+        </section>
+        <section class="plate" aria-labelledby="h-unit">
+          <div class="head"><h2 id="h-unit">Per unit</h2><span class="kicker">after sellers, refunds, warranty, parts and CAC, FY31</span></div>
+          <div class="bars" id="unitrows"></div>
+          <p class="note" id="unitnote"></p>
+        </section>
+      </div>
+
+      <section class="plate" aria-labelledby="h-pr" id="pricing">
+        <div class="head"><h2 id="h-pr">Pricing, extras, IP and cash timing</h2><span class="kicker">whole plan, your settings</span></div>
+        <div class="scroll"><table id="prtbl"></table></div>
+        <h3 class="sh">Intellectual property: what we file, when, and what it costs after</h3>
+        <div class="scroll"><table class="xt ipt" id="iptbl"></table></div>
+        <p class="note">UKIPO fees from 1 April 2026. Patent attorney: £3,000 to £6,000 for a UK application (Dehns), £4,000 in the plan. We file the patent before anything is shown in public; a public demo first would kill novelty.</p>
+        <h3 class="sh">What it costs us, and when the cash arrives</h3>
+        <div class="scroll"><table class="xt" id="xtbl"></table></div>
+      </section>
+
+      <section class="plate" aria-labelledby="h-tor" id="drivers">
+        <div class="head"><h2 id="h-tor">Which assumptions matter most</h2>
+          <div class="tabs" role="group" aria-label="Measure">
+            <button data-m="endcash" aria-pressed="true">Cash Jun 2031</button>
+            <button data-m="need" aria-pressed="false">Money needed</button>
+            <button data-m="lowcash" aria-pressed="false">Lowest cash</button>
+          </div></div>
+        <p class="sub">Each row changes one assumption and keeps everything else at your settings. The bar shows how much that moves the result you pick on the right. Pink is worse, cyan is better. The small text is the value tested.</p>
+        <div class="tor" id="tor"></div>
+      </section>
+
+      <section class="plate" aria-labelledby="h-sc" id="scenarios">
+        <div class="head"><h2 id="h-sc">Scenarios</h2><span class="kicker">sales and cost levers; your team and funding settings</span></div>
+        <div class="scroll"><table id="sctbl"></table></div>
+        <p class="note">Worst: half the units, prices 10% lower, unit cost +20%, one offs +25%, launch 6 months late, no grants, 25% returns, CAC £60, 6 months at Makerversity. Best: units +50%, unit cost 10% lower. Larger SOM: we take 3x the share (the market sizing high case), unit cost 10% lower, £23k Ohm Stone moulds in Jul 2030.</p>
+        <div class="vbox chosen" id="chosen"></div>
+      </section>
+
+      <section class="plate" aria-labelledby="h-as" id="assumptions">
+        <div class="head"><h2 id="h-as">Assumptions</h2><span class="kicker">same list as the spreadsheet</span></div>
+        <div class="scroll"><table class="alist" id="astbl"></table></div>
+      </section>
+      <a class="jump" href="#levers">Change the numbers</a>
+      <p class="foot">Built from HERD_financial_model_v0.3.xlsx. At the Worst, Average, Best and Larger SOM settings every figure matches the spreadsheet. Monthly model, Nov 2026 to Jun 2031. Prices and costs ex VAT.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+// HERD model engine: mirrors HERD_financial_model_v0.3.xlsx (Monthly sheet), Nov 2026 to Jun 2031
+const NM = 56, VATR = 0.2, LAUNCH = 21;
+const GRANTS = {4:200,5:1800,6:1000,7:750,8:1577.5,9:6920,11:734,12:400,13:255,14:1200,17:2000,20:1500,21:8750,23:234,24:1800,25:4000,32:8000};
+const UC_OHM = [72,72,50,50,50], UC_TT = [52.25,52.25,53.30,43.80,29.10];
+const EVENTS = [7,9,11,29,36,41,48,53];
+const RUN = [ // annual £, from month, VAT flag
+  ['Insurance',700,12,0],['Accountant',1200,21,1],['Website and shop',500,9,1],['Registrations',150,9,1],['Software',300,2,1],
+  ['App hosting',240,12,1],['Ohm lip-reading trials',1000,21,0],['Print and other marketing',1500,9,1],['Meeting rooms',1440,27,1]];
+const ONEOFF = [ // amount, month, VAT flag, group
+  [22110,9,1,'cert'],[17000,10,1,'cert'],[2500,10,0,'cert'],
+  [3000,7,0,'dev'],[2000,20,1,'dev'],[0,33,1,'dev']];
+// IP schedule: [amount £, month no., VAT flag]. Application costs when we file, then examination and renewals
+const IP = [[325,3,0],[4000,6,1],[275,6,0],[205,6,0],[205,6,0],[85,8,0],[130,30,0],[1500,30,1],[90,54,0],[170,68,0],[855,123,0]];
+
+const DEFAULTS = {
+  unitsX:1, priceX:1, costX:1, oneoffX:1, delay:0, grantX:1, ret:0.05, cac:30, moulds:0, pct:0,
+  aud:[0.0005,0.001,0.0018], offer:0.5, accept:0.2, fittings:268000, learners:6000, lbuy:0.05, split:[0.2,0.3,0.5],
+  ttb:[40,80,150], tth:[0,0,600],
+  priceOhm:225, priceTTB:299, priceTTH:299, cutOhm:0.3, cutTTH:0.3,
+  tixPrice:20, tix:30, evexp:500, evmic:200, evbsl:335,
+  magP:69, mag:[50,100,200], magC:30,
+  wtp:0.2, wtp0:0.2, prpct:0.2, war:0.03,
+  invM:1, atw:0.25, atwM:4, sellM:2,
+  donPct:0.05, donBuf:50000,
+  fsal:15000, fn:5, fstart:33, sal:40000, hireStart:33,
+  bridge:100000, bridgeM:6, seis:150000, seisM:23, ff:10000, ffS:2, ffE:14,
+  pilotsOhm:30, pilotsTT:10, ohm:[73,117,198], mktPlace:12000, rentAmt:1200, wsStart:6, rentMonths:3
+};
+const SCEN = {
+  Worst:{unitsX:0.5, priceX:0.9, costX:1.2, oneoffX:1.25, delay:6, grantX:0, ret:0.25, rentMonths:6, cac:60},
+  Average:{},
+  Best:{unitsX:1.5, costX:0.9},
+  'Larger SOM':{unitsX:3, costX:0.9, moulds:23000}
+};
+
+function monthInfo(k){const m0=10+k;return{mon:(m0%12)+1,year:2026+Math.floor(m0/12)}}
+
+function run(over){
+  const P = Object.assign({}, DEFAULTS, over||{});
+  const CAPEX = [[7000,45],[P.moulds,45],[1000,21]];
+  const aud = [0,1,2].map(j=>P.fittings*P.aud[j]*P.offer*P.accept);
+  const cls = [0,1,2].map(j=>P.learners*P.lbuy*P.split[j]);
+  const ohmU = P.ohm.slice();
+  const sumA = aud.reduce((a,b)=>a+b,0), sumC = cls.reduce((a,b)=>a+b,0);
+  const prod = {
+    ohm:{u:ohmU, price:P.priceOhm, dir:(sumA+sumC)?sumC/(sumA+sumC):1, cut:P.cutOhm},
+    ttb:{u:P.ttb, price:P.priceTTB, dir:1, cut:0},
+    tth:{u:P.tth, price:P.priceTTH, dir:0.15, cut:P.cutTTH}
+  };
+  const Q = Object.keys(prod), W = P.wtp/P.wtp0, EVC = P.evexp+P.evmic+P.evbsl;
+  const r = {};
+  const arr = n => r[n] = new Array(NM).fill(0);
+  ['date','fy','mon','sm','u_ohm','u_ttb','u_tth','g_ohm','g_ttb','g_tth','sales','cut','ret','tix','mag_n','mag','rev','cogs_p','cogs_t','cogs_w','cogs_m','gp','opex','ebitda','dep','grant','pbt_pre','don','pbt','tax','np',
+   'x_cert','x_dev','x_ip','x_proto','x_pilfree','x_run','x_ga','x_trial','x_rooms','bs_deb','bs_inv','bs_vatr','bs_vatp','bs_tax','bs_fa','bs_sh','bs_re','x_mkt','x_rent','x_pop','x_evpre','x_events','x_evc','x_pay','pay_found','pay_hire','pay_int','x_ni','x_pen',
+   'rec','buy','pay_t','vat_in','vat_acc','vat_set','taxp','ocf','capex','ff','br','seis','ncf','close','cpre','ev_n','cumpbt','u_tot','u_pr'].forEach(arr);
+  const cd = {}, cs = {};
+  Q.forEach(q=>{cd[q]=new Array(NM).fill(0);cs[q]=new Array(NM).fill(0)});
+  const ct = new Array(NM).fill(0);
+  // pass 1: P&L down to profit before donations
+  for(let k=0;k<NM;k++){
+    const idx=k+1, {mon,year}=monthInfo(k), fy = mon>=7?year+1:year;
+    r.date[k]=new Date(year,mon-1,1); r.fy[k]=fy; r.mon[k]=mon;
+    const sm=Math.max(0, idx-(LAUNCH+P.delay)+1), sy= sm===0?0:Math.floor((sm-1)/12)+1; r.sm[k]=sm;
+    const pil = (idx>=6&&idx<=8)?1:0, uc=Math.min(5,fy-2026)-1;
+    let sales=0, cut=0;
+    Q.forEach(q=>{
+      const p=prod[q];
+      const u = (sy>=1&&sy<=3)? p.u[sy-1]/12*P.unitsX*W : 0;
+      const g = u*p.price*P.priceX;
+      r['u_'+q][k]=u; r['g_'+q][k]=g; sales+=g; cut -= g*(1-p.dir)*p.cut;
+    });
+    const ret = -(sales+cut)*P.ret;
+    const ev = EVENTS.filter(e=>e===idx).length; r.ev_n[k]=ev;
+    const tix = ev*P.tix*P.tixPrice/(1+VATR);
+    const magn = (sy>=1&&sy<=3)? P.mag[sy-1]/12*P.unitsX : 0, mag = magn*P.magP;
+    r.mag_n[k]=magn; r.mag[k]=mag;
+    const rev = sales+cut+ret+tix+mag;
+    const ucO=UC_OHM[uc], ucT=UC_TT[uc];
+    const cogs_p = -(r.u_ohm[k]*ucO + (r.u_ttb[k]+r.u_tth[k])*ucT)*P.costX;
+    const ut = r.u_ohm[k]+r.u_ttb[k]+r.u_tth[k]; r.u_tot[k]=ut;
+    const cogs_t = -(ut*8 + ut*P.ret*8);
+    const cogs_w = P.war*(cogs_p - ut*8);
+    const cogs_m = -magn*P.magC;
+    r.sales[k]=sales; r.cut[k]=cut; r.ret[k]=ret; r.tix[k]=tix; r.rev[k]=rev; r.cogs_p[k]=cogs_p; r.cogs_t[k]=cogs_t; r.cogs_w[k]=cogs_w; r.cogs_m[k]=cogs_m;
+    r.gp[k]=rev+cogs_p+cogs_t+cogs_w+cogs_m;
+    // opex
+    let cert=0, dev=0;
+    ONEOFF.forEach(([a,m,v,g])=>{ if(idx===m){ if(g==='cert') cert-=a*P.oneoffX; else dev-=a*P.oneoffX; }});
+    r.x_cert[k]=cert; r.x_dev[k]=dev;
+    r.x_ip[k] = -(IP.reduce((t,[a,m])=>t+(m===idx?a:0),0) + (idx===18 ? P.pct : 0));
+    r.x_proto[k] = (idx>=2&&idx<=9)? -2000/8 : 0;
+    r.x_pilfree[k] = -pil/3*(P.pilotsOhm*ucO+P.pilotsTT*ucT)*P.costX;
+    let run=0, mkt=0;
+    RUN.forEach(([n,a,m])=>{ if(idx>=m){ if(n.startsWith('Print')) mkt-=a/12; else { run-=a/12; const t=n.startsWith('Ohm')?'x_trial':n.startsWith('Meeting')?'x_rooms':'x_ga'; r[t][k]-=a/12; } }});
+    r.x_run[k]=run; r.x_mkt[k]=mkt;
+    r.x_rent[k] = (idx>=P.wsStart && idx<P.wsStart+P.rentMonths) ? -P.rentAmt : 0;
+    r.x_pop[k] = 0;
+    r.x_evpre[k] = (idx>=6 && idx<=11) ? -P.mktPlace/6 : 0;
+    r.u_pr[k] = sm>0 ? ut*P.prpct : 0;
+    r.x_events[k] = -(sm>0 ? ut*(1-P.prpct)*P.cac : 0);
+    r.x_evc[k] = -(sm>0 ? ev*EVC : 0);
+    const found = idx>=P.fstart ? P.fsal*P.fn/12 : 0;
+    const hire = idx>=P.hireStart ? P.sal/12 : 0;
+    const intern = (idx>=30&&idx<=32) ? 14.80*37.5*52/12 : 0;
+    const ni = Math.max(0,(Math.max(0,hire-5000/12)+Math.max(0,intern-5000/12)+(found>0?Math.max(0,P.fsal/12-5000/12)*P.fn:0))*0.15-((hire+intern+found)>0?10500/12:0));
+    const pen = (hire>0?0.03*Math.max(0,Math.min(P.sal,50270)-6240)/12:0)+(found>0?0.03*Math.max(0,Math.min(P.fsal,50270)-6240)/12*P.fn:0);
+    r.pay_found[k]=-found; r.pay_hire[k]=-hire; r.pay_int[k]=-intern; r.x_ni[k]=-ni; r.x_pen[k]=-pen;
+    r.x_pay[k] = -(found+hire+intern+ni+pen);
+    r.opex[k] = cert+dev+r.x_ip[k]+r.x_proto[k]+r.x_pilfree[k]+run+mkt+r.x_rent[k]+r.x_pop[k]+r.x_evpre[k]+r.x_events[k]+r.x_evc[k]+r.x_pay[k];
+    r.ebitda[k] = r.gp[k]+r.opex[k];
+    let dep=0; CAPEX.forEach(([a,m])=>{ if(idx>=m&&idx<m+36) dep-=a/36; }); r.dep[k]=dep;
+    r.grant[k] = (GRANTS[idx]||0)*P.grantX;
+    r.pbt_pre[k] = r.ebitda[k]+dep+r.grant[k];
+    const v = idx>=2 ? VATR : 0;
+    Q.forEach(q=>{const p=prod[q], g=r['g_'+q][k];
+      cd[q][k]=g*p.dir*(1-P.ret)*(1+v); cs[q][k]=g*(1-p.dir)*(1-p.cut)*(1-P.ret)*(1+v);});
+    ct[k]=tix*(1+v);
+  }
+  const fyPre = {}; for(let k=0;k<NM;k++) fyPre[r.fy[k]] = (fyPre[r.fy[k]]||0) + r.pbt_pre[k];
+  // pass 2: donations, tax and cash, month by month
+  let open=0, cpre=0;
+  const lagv = (a,k,l) => k-l>=0 ? a[k-l] : 0;
+  for(let k=0;k<NM;k++){
+    const idx=k+1, mon=r.mon[k], v= idx>=2?VATR:0;
+    r.don[k] = (mon===6 && k>0 && r.close[k-1] > P.donBuf && r.cumpbt[k-1]+r.pbt_pre[k] > 0) ? -P.donPct*Math.max(0, fyPre[r.fy[k]]) : 0;
+    r.pbt[k] = r.pbt_pre[k]+r.don[k];
+    r.cumpbt[k] = (k?r.cumpbt[k-1]:0)+r.pbt[k];
+    r.tax[k] = mon===6 ? -0.19*Math.max(0, Math.max(0,r.cumpbt[k]) - (idx>12?Math.max(0,r.cumpbt[k-12]):0)) : 0;
+    r.np[k] = r.pbt[k]+r.tax[k];
+    let rec = ct[k] + r.mag[k];
+    rec += lagv(cd.ohm,k,0) + lagv(cd.tth,k,0) + (1-P.atw)*lagv(cd.ttb,k,P.invM) + P.atw*lagv(cd.ttb,k,P.atwM);
+    Q.forEach(q=>{ rec += lagv(cs[q],k,P.sellM); });
+    r.rec[k]=rec;
+    const buy = idx<NM ? r.cogs_p[k+1] : 0; r.buy[k]=buy;
+    r.pay_t[k] = r.cogs_t[k]+r.cogs_w[k]+r.cogs_m[k];
+    let vatBase = -buy - r.cogs_t[k] - r.cogs_w[k] - r.x_proto[k] - r.x_pilfree[k] - r.x_rent[k] - r.x_pop[k] - r.x_evpre[k] + (r.sm[k]>0 ? r.ev_n[k]*(P.evexp+P.evmic) : 0);
+    ONEOFF.forEach(([a,m,f])=>{ if(idx===m) vatBase += a*f*P.oneoffX; });
+    IP.forEach(([a,m,f])=>{ if(idx===m) vatBase += a*f; });
+    RUN.forEach(([n,a,m,f])=>{ if(idx>=m) vatBase += a/12*f; });
+    CAPEX.forEach(([a,m])=>{ if(idx===m) vatBase += a; });
+    r.vat_in[k] = -v*vatBase;
+    r.vat_acc[k] = v*(r.rev[k]-r.mag[k]) + r.vat_in[k];
+    r.vat_set[k] = (mon%3===0 && idx>3) ? -(r.vat_acc[k-1]+r.vat_acc[k-2]+r.vat_acc[k-3]) : 0;
+    r.taxp[k] = idx>9 ? r.tax[k-9] : 0;
+    r.ocf[k] = rec + buy + r.pay_t[k] + r.opex[k] + r.don[k] + r.vat_in[k] + r.vat_set[k] + r.taxp[k];
+    let cap=0; CAPEX.forEach(([a,m])=>{ if(idx===m) cap-=a; }); r.capex[k]=cap;
+    r.ff[k] = (idx>=P.ffS&&idx<=P.ffE) ? P.ff/(P.ffE-P.ffS+1) : 0;
+    r.br[k] = idx===P.bridgeM ? P.bridge : 0;
+    r.seis[k] = idx===P.seisM ? P.seis : 0;
+    r.ncf[k] = r.ocf[k]+cap+r.grant[k]+r.ff[k]+r.br[k]+r.seis[k];
+    open += r.ncf[k]; r.close[k]=open;
+    cpre += r.ocf[k]+cap; r.cpre[k]=cpre;
+  }
+  // balance sheet, month end
+  { let billed=0, recd=0, bought=0, used=0, vbal=0, tax=0, taxp=0, cap=0, dep=0, sh=0, np=0;
+    for(let k=0;k<NM;k++){
+      billed += Q.reduce((s,q)=>s+cd[q][k]+cs[q][k],0)+ct[k]+r.mag[k]; recd += r.rec[k];
+      bought += -r.buy[k]; used += -r.cogs_p[k];
+      vbal += r.vat_acc[k] + r.vat_set[k];
+      tax += -r.tax[k]; taxp += -r.taxp[k]; cap += -r.capex[k]; dep += -r.dep[k];
+      sh += r.ff[k]+r.br[k]+r.seis[k]; np += r.np[k];
+      r.bs_deb[k]=billed-recd; r.bs_inv[k]=bought-used; r.bs_vatr[k]=Math.max(0,-vbal); r.bs_vatp[k]=Math.max(0,vbal);
+      r.bs_tax[k]=tax-taxp; r.bs_fa[k]=cap-dep; r.bs_sh[k]=sh; r.bs_re[k]=np;
+    } }
+  // outputs
+  const lowcash=Math.min(...r.close), lowK=r.close.indexOf(lowcash);
+  let be=999; for(let k=0;k<NM;k++){ if(Math.min(...r.ebitda.slice(k))>=0){be=k;break;} }
+  const dieK = r.close.findIndex(c => c < -0.5), donK = r.don.findIndex(d => d < 0);
+  const FYS=[2027,2028,2029,2030,2031];
+  const fysum = key => FYS.map(fy=>r[key].reduce((s,v,k)=>s+(r.fy[k]===fy?v:0),0));
+  const fyend = key => FYS.map(fy=>{const k=r.fy.lastIndexOf(fy);return r[key][k]});
+  const lp = q => prod[q].price*P.priceX;
+  const con = {};
+  Q.forEach(q=>{const p=prod[q], L=lp(q), c=-L*(1-p.dir)*p.cut, rt=-(L+c)*P.ret, mk=-P.cac*(1-P.prpct), pt=-(q==='ohm'?UC_OHM[4]:UC_TT[4])*P.costX, fl=-(8+P.ret*8), wr=-P.war*(-pt+8);
+    con[q]={list:L, cut:c, ret:rt, mkt:mk, parts:pt, ful:fl, war:wr, total:L+c+rt+mk+pt+fl+wr};});
+  const sum = key => r[key].reduce((s,v)=>s+v,0);
+  return {P, r, prod, ohmU, aud, cls, FYS,
+    lowcash, lowDate:r.date[lowK], endcash:r.close[NM-1],
+    need:-Math.min(0,Math.min(...r.cpre)),
+    beDate: be<NM ? r.date[be] : null,
+    dieDate: dieK>=0 ? r.date[dieK] : null,
+    donDate: donK>=0 ? r.date[donK] : null, donTot: -sum('don'),
+    units3: {ohm:sum('u_ohm'), ttb:sum('u_ttb'), tth:sum('u_tth')},
+    fy:{units:fysum('u_tot'), rev:fysum('rev'), gp:fysum('gp'), opex:fysum('opex'), ebitda:fysum('ebitda'), np:fysum('np'), grant:fysum('grant'),
+        g_ohm:fysum('g_ohm'), g_ttb:fysum('g_ttb'), g_tth:fysum('g_tth'), tix:fysum('tix'), mag:fysum('mag'), close:fyend('close'),
+        pay:fysum('x_pay'), cogs:FYS.map((f,i)=>0)},
+    con, raised: P.ff + P.bridge + P.seis + Object.values(GRANTS).reduce((a,b)=>a+b,0)*P.grantX
+  };
+}
+if (typeof module !== 'undefined') module.exports = {run, DEFAULTS, SCEN, NM, IP};
+
+{
+const $ = id => document.getElementById(id);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ml = d => MON[d.getMonth()]+' '+d.getFullYear();
+const idxLabel = i => { const m0=10+i-1; return MON[m0%12]+' '+(2026+Math.floor(m0/12)); };
+const MINUS = '−';
+const gbp = v => (v<0?MINUS:'')+'£'+Math.round(Math.abs(v)).toLocaleString('en-GB');
+const gbk = v => { const a=Math.abs(v); return (v<0?MINUS:'')+'£'+(a>=1e6?(a/1e6).toFixed(2)+'m':a>=1e4?Math.round(a/1e3)+'k':a>=1e3?(a/1e3).toFixed(1)+'k':Math.round(a)); };
+const pct = v => Math.round(v*100)+'%';
+
+const AVG = {ohm1:73, ohm2:117, ohm3:198, ttb1:40, ttb2:80, ttb3:150, tth3:600, mag1:50, mag2:100, mag3:200, pOhm:225, pTTB:299, pTTH:299, costX:1, oneoffX:1, delay:0, grantX:1, ret:0.05, rentMonths:3, cac:30, moulds:0};
+const BASE = Object.assign({pilO:30, pilT:10, cutOhm:0.3, mktPlace:12000, prpct:0.2, wtp:0.2, war:0.03, magP:69, magC:30, tixPrice:20, tix:30, evexp:500,
+  invM:1, atw:0.25, atwM:4, sellM:2, donPct:0.05, donBuf:50000, pct:0, rentAmt:1200, wsStart:6, fsal:15000, fstart:33, sal:40000, hireStart:33, bridge:100000, bridgeM:6, seis:150000, seisM:23}, AVG);
+const LEV = Object.keys(AVG);
+const SCN = ['Worst','Average','Best','Larger SOM'];
+const scenVals = n => { const s = SCEN[n] || {}, f = s.unitsX || 1, px = s.priceX || 1;
+  return {ohm1:73*f, ohm2:117*f, ohm3:198*f, ttb1:40*f, ttb2:80*f, ttb3:150*f, tth3:600*f, mag1:50*f, mag2:100*f, mag3:200*f, pOhm:225*px, pTTB:299*px, pTTH:299*px,
+    costX:s.costX ?? 1, oneoffX:s.oneoffX ?? 1, delay:s.delay ?? 0, grantX:s.grantX ?? 1, ret:s.ret ?? 0.05, rentMonths:s.rentMonths ?? 3, cac:s.cac ?? 30, moulds:s.moulds ?? 0}; };
+const KEY = 'herd-model-4';
+let S = Object.assign({}, BASE), scen = 'Average';
+try { const sv = JSON.parse(localStorage.getItem(KEY)||'null'); if (sv) { S = Object.assign({}, BASE, sv.S); scen = sv.scen||'Custom'; } } catch(e) {}
+
+const r0 = v => Math.round(v).toLocaleString('en-GB');
+const ONEOFF_T = ONEOFF.reduce((s,a)=>s+a[0],0), GRANT_T = Object.values(GRANTS).reduce((a,b)=>a+b,0);
+const costs = x => '£'+r0(UC_OHM[4]*x)+' / £'+r0(UC_TT[4]*x);
+const kk = v => '£'+(v>=1e4?Math.round(v/1e3)+'k':v>=1e3?(v/1e3).toFixed(1)+'k':r0(v));
+const un = v => r0(v)+' units', gb = v => '£'+r0(v), sb = v => r0(v)+' subs', mo = v => v+(v===1?' month':' months');
+const fmt = {pilO:un, pilT:un, ohm1:un, ohm2:un, ohm3:un, ttb1:un, ttb2:un, ttb3:un, tth3:un, mag1:sb, mag2:sb, mag3:sb, pOhm:gb, pTTB:gb, pTTH:gb, ret:pct, delay:v=>idxLabel(21+v),
+  costX:costs, oneoffX:v=>kk(ONEOFF_T*v), cutOhm:pct, mktPlace:v=>kk(v), cac:v=>'£'+r0(v)+' a customer', prpct:v=>pct(v)+' of customers', wtp:v=>pct(v)+' buy', war:v=>pct(v)+' of units',
+  magP:v=>'£'+r0(v)+' a year', magC:v=>'£'+r0(v)+' a sub', tixPrice:v=>'£'+r0(v)+' incl. VAT', tix:v=>r0(v)+' an event', evexp:v=>'£'+r0(v)+' + £535 mic, BSL',
+  invM:mo, atw:pct, atwM:mo, sellM:mo, donPct:v=>pct(v)+' of profit', donBuf:v=>kk(v)+' cash',
+  rentAmt:v=>'£'+r0(v)+'/mo + VAT', rentMonths:v=>v+' mo',
+  fsal:v=>'£'+(v/1000)+'k', sal:v=>v>0?'£'+(v/1000)+'k':'none', bridge:v=>'£'+(v/1000)+'k', seis:v=>'£'+(v/1000)+'k', grantX:v=>kk(GRANT_T*v)};
+
+const toModel = s => ({unitsX:1, priceX:1, ohm:[s.ohm1,s.ohm2,s.ohm3], ttb:[s.ttb1,s.ttb2,s.ttb3], tth:[0,0,s.tth3], mag:[s.mag1,s.mag2,s.mag3], pilotsOhm:s.pilO, pilotsTT:s.pilT,
+  priceOhm:s.pOhm, priceTTB:s.pTTB, priceTTH:s.pTTH, ret:s.ret, delay:s.delay, costX:s.costX, oneoffX:s.oneoffX, cutOhm:s.cutOhm, cutTTH:s.cutOhm,
+  cac:s.cac, moulds:s.moulds, prpct:s.prpct, wtp:s.wtp, war:s.war, magP:s.magP, magC:s.magC, tixPrice:s.tixPrice, tix:s.tix, evexp:s.evexp,
+  invM:+s.invM, atw:s.atw, atwM:+s.atwM, sellM:+s.sellM, donPct:s.donPct, donBuf:s.donBuf, pct:+s.pct, mktPlace:s.mktPlace, rentAmt:s.rentAmt, wsStart:+s.wsStart, rentMonths:s.rentMonths, fsal:s.fsal, fstart:+s.fstart, sal:s.sal, hireStart:+s.hireStart,
+  bridge:s.bridge, bridgeM:+s.bridgeM, seis:s.seis, seisM:+s.seisM, grantX:s.grantX});
+
+const opts = (from,to) => { let h=''; for (let i=from;i<=to;i++) h += `<option value="${i}">${idxLabel(i)}</option>`; return h; };
+$('fstart').innerHTML = opts(21,57); $('fstart').lastElementChild.textContent = 'Never';
+$('hireStart').innerHTML = opts(21,57); $('hireStart').lastElementChild.textContent = 'Never';
+$('seisM').innerHTML = opts(12,45);
+$('bridgeM').innerHTML = opts(2,24);
+$('wsStart').innerHTML = opts(2,30);
+
+const ctrls = Object.keys(BASE);
+function syncControls(){ ctrls.forEach(k => { const el=$(k); if (!el) return; el.value = S[k]; const o=$('o-'+k); if (o) o.textContent = fmt[k](+S[k]); }); }
+
+let metric = 'endcash', last = null;
+function render(){
+  syncControls();
+  const sh = i => { const m0 = 10+i-1; return MON[m0%12]+' '+String(2026+Math.floor(m0/12)).slice(2); };
+  document.querySelectorAll('[data-yr]').forEach(el => { const s = 21+S.delay+12*(+el.dataset.yr-1); el.textContent = 'Sales '+sh(s)+' to '+sh(s+11); });
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s===scen));
+  const o = run(toModel(S)); last = o;
+  const holds = !o.dieDate, prof = o.fy.ebitda[4] > 0;
+  $('scenlabel').textContent = scen==='Custom' ? 'Your settings' : scen+' case';
+  $('finding').innerHTML = holds
+    ? `Cash stays above zero and ends June 2031 at <b>${gbk(o.endcash)}</b>. EBITDA is ${prof?'positive from <b>'+(o.beDate?ml(o.beDate):'')+'</b>':'still negative in FY31'}. Outside money needed: ${gbk(o.need)}; raised: ${gbk(o.raised)}.`
+    : `Cash runs out in <b>${ml(o.dieDate)}</b>${o.lowcash < o.endcash - 1 ? `, falls to ${gbk(o.lowcash)} by ${ml(o.lowDate)}` : ''} and ends June 2031 at <b>${gbk(o.endcash)}</b>. Outside money needed: ${gbk(o.need)}; raised: ${gbk(o.raised)}.`;
+  const fig = (k, v, s, bad) => `<div class="fg ${bad?'bad':''}"><p class="kicker">${k}</p><b>${v}</b><small>${s}</small></div>`;
+  const hero = $('hero'); if (hero) { hero.innerHTML = `${gbk(o.endcash)}<small>cash at June 2031</small>`; hero.classList.toggle('bad', o.endcash < 0); }
+  $('figs').innerHTML = [
+    fig('Cash runs out', o.dieDate ? ml(o.dieDate) : 'never', o.dieDate ? 'without more money' : 'on this plan', !!o.dieDate),
+    fig('Lowest cash', gbk(o.lowcash), ml(o.lowDate), o.lowcash < -0.5),
+    fig('Money needed', gbk(o.need), 'outside money'),
+    fig('Break-even', o.beDate ? ml(o.beDate) : 'not by 2031', 'EBITDA stays positive', !o.beDate),
+    fig('FY31 revenue', gbk(o.fy.rev[4]), 'sales year 3'),
+    fig('FY31 EBITDA', gbk(o.fy.ebitda[4]), o.fy.rev[4] ? pct(o.fy.ebitda[4]/o.fy.rev[4])+' margin' : '', o.fy.ebitda[4] < 0)
+  ].join('');
+  const tot = S.bridge + S.seis;
+  $('capnote').innerHTML = tot > 250000 ? `<span class="warn">SEIS total ${gbk(tot)} is over the £250k cap.</span>` : `SEIS total ${gbk(tot)} of the £250k cap.`;
+  const negM = o.r.close.filter(v => v < -1000).length;
+  drawCash(); drawPlan(); applyHits(); yearTable(o); revRows(o); unitRows(o); extras(o); ipTable(o); tornado(); scenTable(); viability(o); save();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({S, scen})); } catch(e) {} }
+
+const sv = $('cash');
+function niceStep(r){ const e = Math.pow(10, Math.floor(Math.log10(Math.max(r,1)))); const f = r/e; return (f<=1?1:f<=2?2:f<=5?5:10)*e; }
+function drawCash(){
+  const o = last; if (!o) return;
+  const W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
+  const small = W < 520, L = small ? 58 : 70, R = 12, T = 22, B = 30;
+  const c = o.r.close, p = o.r.cpre;
+  let lo = Math.min(0, ...c, ...p), hi = Math.max(0, ...c, ...p);
+  const step = niceStep((hi-lo)/(small?4:6)); lo = Math.floor(lo/step)*step; hi = Math.ceil(hi/step)*step;
+  const x = k => L + (W-L-R)*k/(c.length-1), y = v => T + (H-T-B)*(hi-v)/(hi-lo);
+  let s = `<defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="#E6007E"/></pattern>
+    <pattern id="dotsc" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="#00AEEF"/></pattern>
+    <clipPath id="above"><rect x="0" y="0" width="${W}" height="${y(0)}"/></clipPath><clipPath id="below"><rect x="0" y="${y(0)}" width="${W}" height="${H}"/></clipPath></defs>`;
+  for (let v = lo; v <= hi+1e-6; v += step) s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--hair)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${gbk(v)}</text>`;
+  for (let k = 0; k < c.length; k++) { const d = o.r.date[k]; if (d.getMonth()===0 && (!small || d.getFullYear()%2===1)) s += `<line x1="${x(k)}" x2="${x(k)}" y1="${T}" y2="${H-B}" stroke="var(--hair)" stroke-dasharray="2 4"/><text x="${x(k)}" y="${H-8}" text-anchor="middle">${small?"'"+String(d.getFullYear()).slice(2):d.getFullYear()}</text>`; }
+  const path = a => a.map((v,k) => (k?'L':'M')+x(k).toFixed(1)+','+y(v).toFixed(1)).join('');
+  const area = `${path(c)}L${x(c.length-1)},${y(0)}L${x(0)},${y(0)}Z`;
+  s += `<path d="${area}" fill="url(#dots)" clip-path="url(#above)"/><path d="${area}" fill="url(#dots)" opacity=".55" clip-path="url(#below)"/>`;
+  s += `<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="2"/>`;
+  s += `<path d="${path(p)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  s += `<path d="${path(c)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  { const lx0 = x(20+S.delay); if (20+S.delay < c.length) s += `<line x1="${lx0}" x2="${lx0}" y1="${T}" y2="${H-B}" stroke="var(--mag)" stroke-width="2" stroke-dasharray="6 4"/><text class="k" x="${lx0+6}" y="${T+10}" style="fill:var(--mag)">Launch</text>`; }
+  if (o.dieDate) { const dk = o.r.date.indexOf(o.dieDate), dx = x(dk); s += `<line x1="${dx}" x2="${dx}" y1="${T}" y2="${H-B}" stroke="var(--neg)" stroke-width="2"/><text class="k" x="${dx-6}" y="${T+24}" text-anchor="end" style="fill:var(--neg)">Cash runs out, ${ml(o.dieDate)}</text>`; }
+  const lk = c.indexOf(o.lowcash), lx = x(lk), ly = y(o.lowcash), anchor = lx > W*0.7 ? 'end' : 'start';
+  s += `<circle cx="${lx}" cy="${ly}" r="5" fill="var(--bg)" stroke="var(--mag)" stroke-width="3"/><text class="k" x="${anchor==='end'?lx-10:lx+10}" y="${ly+20}" text-anchor="${anchor}">low ${gbk(o.lowcash)}, ${ml(o.lowDate)}</text>`;
+  sv.innerHTML = s;
+}
+const roCash = new ResizeObserver(drawCash); roCash.observe(sv);
+
+const pv = $('plan');
+let SHOW = {Revenue:1, Funding:1, Team:1, Product:1, Trials:1, CAC:1};
+try { const sh = JSON.parse(localStorage.getItem('herd-plan-lanes')||'null'); if (sh) SHOW = Object.assign(SHOW, sh); } catch(e) {}
+document.querySelectorAll('#lanetog button').forEach(b => { b.setAttribute('aria-pressed', !!SHOW[b.dataset.l]);
+  b.addEventListener('click', () => { const k = b.dataset.l; SHOW[k] = SHOW[k] ? 0 : 1; b.setAttribute('aria-pressed', !!SHOW[k]);
+    try { localStorage.setItem('herd-plan-lanes', JSON.stringify(SHOW)); } catch(e) {} drawPlan(); }); });
+function planItems(o){
+  const L0 = 21+S.delay, end = NM, I = [];
+  const add = (lane, s, e, label, short, extra) => { if (s <= end) I.push(Object.assign({lane, s, e: e==null?null:Math.min(e,end), label, short: short||label}, extra||{})); };
+  // funding
+  add('Funding', 2, null, 'VAT registered: VAT on costs comes back', 'VAT reg');
+  add('Funding', 2, 14, 'Friends and family £10k', 'F&F £10k');
+  if (o.dieDate) add('Funding', o.r.date.indexOf(o.dieDate)+1, null, 'Cash runs out', 'Cash out', {bold:1});
+  if (o.donDate) add('Funding', o.r.date.indexOf(o.donDate)+1, null, 'First donation '+gbk(-o.r.don[o.r.date.indexOf(o.donDate)]), 'Donation');
+  add('Funding', 12, 20, 'VC outreach', 'VC outreach');
+  if (S.bridge > 0) add('Funding', +S.bridgeM, null, 'Pre-seed '+gbk(S.bridge)+' (SEIS)', 'Pre-seed '+gbk(S.bridge));
+  if (S.seis > 0) add('Funding', +S.seisM, null, 'Seed '+gbk(S.seis)+' (SEIS)', 'Seed '+gbk(S.seis));
+  if (S.grantX > 0) Object.keys(GRANTS).forEach((m,i) => I.push({lane:'Funding', s:+m, e:null, dot:1, gm:+m, label: i===0 ? 'grants' : '', short: i===0 ? 'grants' : ''}));
+  // team phases
+  add('Team', 1, 5, 'Before placement (uni)', 'Uni');
+  add('Team', 6, 11, 'Placement', 'Placement');
+  add('Team', 12, 20, 'Enterprise rollout (year 4)', 'Rollout');
+  add('Team', 20, null, 'Graduate, full time', 'Grad');
+  add('Team', 30, 32, 'Hire intern', 'Intern');
+  if (+S.fstart < 57 && S.fsal > 0) add('Team', +S.fstart, null, 'Founder salaries start, '+gbk(S.fsal)+' each', 'Salaries');
+  if (+S.hireStart < 57 && S.sal > 0) add('Team', +S.hireStart, null, 'Optimisation hire', 'Hire');
+  // product
+  add('Product', 2, 5, 'Prototypes', 'Protos');
+  add('Product', 3, null, 'Trade mark: HERD', 'TM');
+  add('Product', 6, 8, 'Build '+r0(S.pilO)+' Ohm Stone + '+r0(S.pilT)+' Hearth Stone pilots (Makerversity)', 'Build pilots');
+  add('Product', 6, null, 'UK patent filed, Ohm Stone + Hearth Stone marks', 'Patent');
+  add('Product', 8, null, 'Registered designs', 'Designs');
+  if (+S.pct > 0) add('Product', 18, null, 'International patent (PCT)', 'PCT');
+  add('Product', 30, null, 'Patent examination', 'Exam');
+  add('Product', 54, null, 'Patent renewal', 'Renewal');
+  add('Product', 9, null, 'Hearth Stone certification', 'TT cert');
+  add('Product', 10, null, 'Ohm Stone certification', 'Ohm cert');
+  add('Product', L0, null, 'Launch: Ohm Stone + Hearth Stone B2B', 'Launch', {bold:1});
+  add('Product', L0+24, null, 'Launch: Hearth Stone home', 'Home launch', {bold:1});
+  add('Product', L0, null, 'Magazine subscriptions start', 'Magazine');
+  if (S.moulds > 0) add('Product', 45, null, 'Ohm Stone moulds '+gbk(S.moulds), 'Moulds');
+  // trials
+  add('Trials', 7, null, 'Study 2 and ethics', 'Study 2');
+  add('Trials', 9, 11, r0(S.pilO)+' Ohm Stone + '+r0(S.pilT)+' Hearth Stone pilots out', 'Pilots out');
+  add('Trials', L0, end, 'Audiology clinic pilots, Ohm Stone', 'Clinics');
+  add('Trials', L0, end, 'Lip-reading trials £1k a year', 'Trials');
+  // customer acquisition
+  add('CAC', 6, 11, 'Placement CAC budget '+kk(S.mktPlace), kk(S.mktPlace));
+  add('CAC', 9, null, 'Website and shop', 'Shop');
+  add('CAC', 9, 11, '3 pop ups', 'Pop ups');
+  EVENTS.forEach((m,i) => I.push({lane:'CAC', s:m, e:null, dot:2, label: i===0 ? 'events' : '', short: i===0 ? 'events' : ''}));
+  add('CAC', L0, end, 'CAC £'+r0(S.cac)+' a paid customer, '+pct(S.prpct)+' free through PR', 'CAC £'+r0(S.cac));
+  return I;
+}
+const LANES = [['Funding','var(--cyan)','#fff'],['Team','var(--ink)','var(--bg)'],['Product','var(--mag)','#fff'],['Trials','var(--bg)','var(--ink)'],['CAC','var(--yel)','#111']];
+function drawPlan(){
+  const o = last; if (!o) return;
+  const W = pv.clientWidth; if (!W) return;
+  const small = W < 520, L = small ? 58 : 70, R = 12, n = o.r.close.length;
+  const x = k => L + (W-L-R)*k/(n-1), mw = (W-L-R)/(n-1), cw = 6.8, RH = 20;
+  const xs = m => x(m-1) - mw/2, xe = m => x(m-1) + mw/2;
+  let s = '', y = 10;
+  // revenue strip
+  const R_ = o.P.ret, pr = o.prod;
+  if (!Object.values(SHOW).some(Boolean)) { pv.setAttribute('height', 0); pv.innerHTML = ''; return; }
+  const net = (q,k) => o.r['g_'+q][k]*(1-(1-pr[q].dir)*pr[q].cut)*(1-R_);
+  const months = o.r.close.map((_,k) => [net('ohm',k), net('ttb',k), net('tth',k), o.r.tix[k]+o.r.mag[k]]);
+  const mx = Math.max(1, ...months.map(a => a.reduce((p,v)=>p+v,0)));
+  if (SHOW.Revenue) {
+  const RVH = 64;
+    s += `<text class="lane" x="0" y="${y+4}">REVENUE A MONTH</text><text x="${W-R}" y="${y+4}" text-anchor="end">peak ${gbk(mx)}</text>`;
+    y += 12;
+    const cols = ['var(--mag)','var(--cyan)','var(--yel)','var(--ink)'];
+    months.forEach((a,k) => { let base = y+RVH; a.forEach((v,j) => { if (v <= 0) return; const h = RVH*v/mx; base -= h; s += `<rect x="${(x(k)-mw*0.4).toFixed(1)}" y="${base.toFixed(1)}" width="${(mw*0.8).toFixed(1)}" height="${h.toFixed(1)}" fill="${cols[j]}"/>`; }); });
+    s += `<line x1="${L}" x2="${W-R}" y1="${y+RVH}" y2="${y+RVH}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    y += RVH + 14;
+  }
+  const items = planItems(o), top0 = y;
+  LANES.filter(([lane]) => SHOW[lane]).forEach(([lane, fill, txt]) => {
+    s += `<line x1="0" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--hair)"/><text class="lane" x="0" y="${y+15}">${lane === 'CAC' ? 'CUSTOMER ACQUISITION (CAC)' : lane.toUpperCase()}</text>`;
+    y += 22;
+    const rows = []; let maxRow = 0, body = '';
+    items.filter(it => it.lane===lane && !it.dot).forEach(it => {
+      const label = small ? it.short : it.label, tw = label.length*cw;
+      const x0 = xs(it.s), span = it.e != null, x1 = span ? xe(it.e) : x0 + mw;
+      let lx, anchor = 'start', inside = false, ext0, ext1;
+      if (span && (x1-x0) >= tw + 10) { inside = true; lx = x0 + 5; ext0 = x0; ext1 = x1; }
+      else { const mk = span ? x1 : x(it.s-1) + 7; if (mk + 4 + tw > W - R) { anchor = 'end'; lx = (span ? x0 : x(it.s-1) - 7) - 4; ext0 = lx - tw; ext1 = span ? x1 : x(it.s-1) + 7; } else { lx = mk + 4; ext0 = span ? x0 : x(it.s-1) - 7; ext1 = lx + tw; } }
+      if (!label) { ext0 = x(it.s-1) - 5; ext1 = x(it.s-1) + 5; }
+      let r = 0; while (rows[r] != null && rows[r] > ext0 - 6) r++; rows[r] = ext1; maxRow = Math.max(maxRow, r);
+      const yy = y + r*RH, cy = yy + RH/2 - 2;
+      if (span) body += `<rect x="${x0.toFixed(1)}" y="${cy-7}" width="${Math.max(3,x1-x0).toFixed(1)}" height="14" fill="${fill}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      else if (it.dot === 1) body += `<circle cx="${x(it.s-1)}" cy="${cy}" r="3.5" fill="var(--bg)" stroke="var(--cyan)" stroke-width="2"/>`;
+      else if (it.dot === 2) body += `<rect x="${x(it.s-1)-5}" y="${cy-5}" width="10" height="10" transform="rotate(45 ${x(it.s-1)} ${cy})" fill="${fill}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      else body += `<rect x="${x(it.s-1)-6}" y="${cy-6}" width="12" height="12" fill="${fill}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      if (label) body += `<text class="k${inside?' in':''}" x="${lx.toFixed(1)}" y="${cy+4}" text-anchor="${anchor}" style="font-size:${it.bold?12:11}px;${it.bold?'fill:var(--mag);':''}${inside?'fill:'+txt:''}">${label}</text>`;
+    });
+    const dots = items.filter(it => it.lane===lane && it.dot);
+    if (dots.length) {
+      const r = rows.length ? maxRow + 1 : 0, cy = y + r*RH + RH/2 - 2, first = Math.min(...dots.map(d=>d.s)), lab = dots.find(d=>d.short).short;
+      dots.forEach(it => { body += it.dot === 1 ? `<circle class="gd" data-m="${it.gm}" cx="${x(it.s-1)}" cy="${cy}" r="5" fill="var(--bg)" stroke="var(--cyan)" stroke-width="2.5"/>`
+        : `<rect x="${x(it.s-1)-5}" y="${cy-5}" width="10" height="10" transform="rotate(45 ${x(it.s-1)} ${cy})" fill="${fill}" stroke="var(--ink)" stroke-width="1.5"/>`; });
+      body += `<text class="k" x="${x(first-1)-10}" y="${cy+4}" text-anchor="end" style="font-size:11px">${lab}</text>`;
+      maxRow = r;
+    }
+    s += body; y += (maxRow+1)*RH + 6;
+  });
+  // year grid and axis
+  let grid = '';
+  for (let k = 0; k < n; k++) { const d = o.r.date[k]; if (d.getMonth()===0) { grid += `<line x1="${x(k)}" x2="${x(k)}" y1="${10}" y2="${y}" stroke="var(--hair)" stroke-dasharray="2 4"/>`; if (!small || d.getFullYear()%2===1) grid += `<text x="${x(k)}" y="${y+16}" text-anchor="middle">${small?"'"+String(d.getFullYear()).slice(2):d.getFullYear()}</text>`; } }
+  const lx0 = x(20+S.delay); if (20+S.delay < n) grid += `<line x1="${lx0}" x2="${lx0}" y1="${10}" y2="${y}" stroke="var(--mag)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  pv.setAttribute('height', y + 24); pv.setAttribute('viewBox', `0 0 ${W} ${y+24}`);
+  pv.innerHTML = grid + s;
+}
+const roPlan = new ResizeObserver(() => { drawPlan(); applyHits(); }); roPlan.observe(pv);
+
+const GLIST = [{"n": "UnLtd Starting Up Award (Millennium Awards route)", "a": 5000, "c": 0.2, "ev": 1000, "m": 6, "apply": "30 Nov 2026", "dec": "31 Mar 2027", "st": "Closes 30 Nov 10:00 or when full: apply now"}, {"n": "RNID Innovation Seed Fund 2027", "a": 10000, "c": 0.15, "ev": 1500, "m": 5, "apply": "4 Nov 2026", "dec": "28 Feb 2027", "st": "Deadline passed 4 Nov: confirm it went in"}, {"n": "MIT Solve 2027 (Global Health)", "a": 7800, "c": 0.03, "ev": 234, "m": 11, "apply": "2 Nov 2026", "dec": "31 May 2027", "st": "Deadline passed 2 Nov: confirm it went in"}, {"n": "WE Innovate 2027", "a": 10000, "c": 0.1, "ev": 1000, "m": 8, "apply": "16 Nov 2026", "dec": "18 Dec 2026", "st": "Deadline passed 16 Nov: confirm; outcome by 18 Dec"}, {"n": "Communication Matters small grant", "a": 500, "c": 0.6, "ev": 300, "m": 5, "apply": "15 Jan 2027", "dec": "15 Feb 2027", "st": "Rolling; needs CM membership"}, {"n": "Hackstarter (Open Project)", "a": 500, "c": 0.4, "ev": 200, "m": 4, "apply": "12 Jan 2027", "dec": "1 Feb 2027", "st": "Expected early Jan 2027"}, {"n": "BSA Small Grant", "a": 5000, "c": 0.15, "ev": 750, "m": 7, "apply": "31 Jan 2027", "dec": "30 Apr 2027", "st": "Expected 31 Jan 2027"}, {"n": "iF Design Student Award 2027", "a": 4250, "c": 0.03, "ev": 127.5, "m": 8, "apply": "3 Feb 2027", "dec": "31 May 2027", "st": "Deadline 3 Feb 2027 (aggregator date)"}, {"n": "Hello Tomorrow Global Challenge 2027", "a": 8500, "c": 0.02, "ev": 170, "m": 9, "apply": "5 Jan 2027", "dec": "15 Jun 2027", "st": "Expected Jan 2027 (pattern only)"}, {"n": "Innovate UK Women in Innovation 2026/27", "a": 75000, "c": 0.03, "ev": 2250, "m": 9, "apply": "4 Feb 2027", "dec": "1 Jun 2027", "st": "Not yet announced; last round opened 26 Nov"}, {"n": "Sir Halley Stewart Trust", "a": 45000, "c": 0.1, "ev": 4500, "m": 9, "apply": "26 Feb 2027", "dec": "30 Jun 2027", "st": "Closes 26 Feb 2027 for June board"}, {"n": "Santander X UK Awards, University category", "a": 10000, "c": 0.05, "ev": 500, "m": 11, "apply": "6 May 2027", "dec": "15 Jul 2027", "st": "Expected Mar to May 2027"}, {"n": "Ideas to Impact (i2i) Challenge", "a": 3000, "c": 0.15, "ev": 450, "m": 8, "apply": "15 Apr 2027", "dec": "2 Jun 2027", "st": "Expected spring 2027"}, {"n": "Imperial Venture Catalyst Challenge 2027", "a": 10000, "c": 0.12, "ev": 1200, "m": 14, "apply": "14 Jun 2027", "dec": "4 Nov 2027", "st": "Expected Apr to Jun 2027"}, {"n": "James Dyson Award 2027 (national)", "a": 5000, "c": 0.08, "ev": 400, "m": 12, "apply": "15 Jul 2027", "dec": "9 Sep 2027", "st": "Expected Mar to Jul 2027"}, {"n": "EUHA Sponsorship Award", "a": 1700, "c": 0.15, "ev": 255, "m": 13, "apply": "15 Aug 2027", "dec": "15 Oct 2027", "st": "Expected Aug 2027"}, {"n": "RNID Innovation Seed Fund 2028", "a": 10000, "c": 0.2, "ev": 2000, "m": 17, "apply": "4 Nov 2027", "dec": "28 Feb 2028", "st": "Only if 2027 not won; call about Oct to Nov 2027"}, {"n": "MIT Solve 2028", "a": 7800, "c": 0.03, "ev": 234, "m": 23, "apply": "2 Nov 2027", "dec": "31 May 2028", "st": "Expected Nov 2027"}, {"n": "NIHR i4i FAST", "a": 30000, "c": 0.05, "ev": 1500, "m": 20, "apply": "1 Dec 2027", "dec": "1 Apr 2028", "st": "Themed calls; dates not found"}, {"n": "Innovate UK Women in Innovation 2027/28", "a": 75000, "c": 0.05, "ev": 3750, "m": 21, "apply": "4 Feb 2028", "dec": "1 Jun 2028", "st": "Only if 2026/27 not won"}, {"n": "RAEng Enterprise Fellowship, recent graduate", "a": 50000, "c": 0.1, "ev": 5000, "m": 21, "apply": "15 Feb 2028", "dec": "30 Jun 2028", "st": "February 2028 round, mid-2028 start"}, {"n": "UnLtd Scaling Up Award", "a": 18000, "c": 0.1, "ev": 1800, "m": 24, "apply": "30 Jun 2028", "dec": "30 Sep 2028", "st": "Needs a Starting Up award first"}, {"n": "NIHR i4i Connect", "a": 100000, "c": 0.04, "ev": 4000, "m": 25, "apply": "18 Mar 2028", "dec": "1 Sep 2028", "st": "Once a year; 2027/28 call not found"}, {"n": "Innovate UK feasibility grant (e.g. Biomedical Catalyst)", "a": 100000, "c": 0.08, "ev": 8000, "m": 32, "apply": "10 Dec 2028", "dec": "1 Apr 2029", "st": "Next round dates not found"}];
+const tip = $('tip'); pv.parentElement.appendChild(tip);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gline = g => `<b>${esc(g.n)}</b>${g.apply ? 'Apply by '+esc(g.apply) : 'Apply date not found'}${g.dec ? '; decision '+esc(g.dec) : ''}. Cash ${idxLabel(g.m)}. £${r0(g.a)} × ${Math.round(g.c*100)}% chance = £${r0(g.ev)} in the plan.`;
+function showTip(e, m){
+  const gs = GLIST.filter(g => g.m === m); if (!gs.length) return;
+  tip.innerHTML = gs.map(gline).join('<br><br>'); tip.hidden = false;
+  const box = pv.parentElement.getBoundingClientRect(), tw = Math.min(300, box.width - 16);
+  let x = e.clientX - box.left + 12, y = e.clientY - box.top + 12;
+  if (x + tw > box.width) x = Math.max(8, e.clientX - box.left - tw - 12);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.width = tw + 'px';
+}
+pv.addEventListener('mouseover', e => { const d = e.target.closest('.gd'); if (d) showTip(e, +d.dataset.m); });
+pv.addEventListener('mouseout', e => { if (e.target.closest('.gd')) tip.hidden = true; });
+pv.addEventListener('click', e => { const d = e.target.closest('.gd'); if (d) showTip(e, +d.dataset.m); else tip.hidden = true; });
+let gHits = new Set();
+function applyHits(){ pv.querySelectorAll('.gd').forEach(d => { const h = gHits.has(+d.dataset.m); d.setAttribute('fill', h ? 'var(--cyan)' : 'var(--bg)'); d.setAttribute('r', h ? 7 : 5); }); }
+$('gq').addEventListener('input', () => {
+  const q = $('gq').value.trim().toLowerCase();
+  const hits = q.length < 2 ? [] : GLIST.filter(g => g.n.toLowerCase().includes(q));
+  gHits = new Set(hits.map(g => g.m)); applyHits();
+  $('glist').innerHTML = q.length < 2 ? '' : hits.length ? hits.map(g => `<p>${gline(g)}</p>`).join('') : '<p>No grant in the plan matches.</p>';
+});
+
+let stab = 'sum';
+const FYL = ['FY27','FY28','FY29','FY30','FY31'];
+const num = v => { const r = Math.round(v); return r===0 ? '0' : r<0 ? '('+Math.abs(r).toLocaleString('en-GB')+')' : r.toLocaleString('en-GB'); };
+function yearTable(o){
+  const fy = key => FYL.map((f,i)=>o.r[key].reduce((s,v,k)=>s+(o.r.fy[k]===2027+i?v:0),0));
+  const neg = a => a.map(v=>-v), add = (...as) => as[0].map((_,i)=>as.reduce((s,a)=>s+a[i],0));
+  const tot = a => a.reduce((s,v)=>s+v,0);
+  let rows, sub;
+  if (stab==='sum') {
+    sub = 'Five years to June 2031. FY29 to FY31 are sales years 1 to 3. CAC = customer acquisition spend ÷ customers won.';
+    const cacSpend = neg(add(fy('x_mkt'),fy('x_evpre'),fy('x_events'),fy('x_evc'))), cust = o.fy.units;
+    const cacTot = tot(cust) > 0 ? tot(cacSpend)/tot(cust) : null;
+    const fe = key => FYL.map((f,i) => { const k = o.r.fy.lastIndexOf(2027+i); return o.r[key][k]; });
+    const n0 = v=>Math.round(v).toLocaleString('en-GB');
+    rows = [['Customers won (units sold)', o.fy.units,'',n0], ['Revenue', o.fy.rev], ['of which magazine and event tickets', add(fy('mag'),fy('tix')),'sub'], ['Gross profit', o.fy.gp],
+      ['Customer acquisition spend', cacSpend], ['CAC per customer', cacSpend.map((v,i) => cust[i] > 0 ? v/cust[i] : null),'',v=>v==null?'n/a':gbp(v), cacTot], ['Operating costs', neg(o.fy.opex)],
+      ['EBITDA', o.fy.ebitda,'k'], ['Grants', o.fy.grant], ['Charitable donations', neg(fy('don'))], ['Net profit', o.fy.np,'k'],
+      ['Cash collected from customers (incl. VAT)', fy('rec')], ['Owed by customers at 30 June', fe('bs_deb'),'sub',null,'end'], ['Cash at 30 June', o.fy.close,'k',null,'end']];
+  } else if (stab==='pl') {
+    sub = 'Same lines as the spreadsheet. Costs shown as positive numbers, losses in brackets.';
+    const sales = add(fy('g_ohm'),fy('g_ttb'),fy('g_tth'),fy('tix'),fy('mag'));
+    rows = [['Income'],
+      ['Ohm Stone', fy('g_ohm'),'sub'], ['Hearth Stone B2B', fy('g_ttb'),'sub'], ['Hearth Stone home', fy('g_tth'),'sub'], ['Event tickets', fy('tix'),'sub'], ['Magazine subscriptions', fy('mag'),'sub'],
+      ['Total sales', sales,'t'], ['Less sellers\u2019 cut', neg(fy('cut')),'sub'], ['Less refunds on returns', neg(fy('ret')),'sub'],
+      ['Net revenue', fy('rev'),'k'],
+      ['Cost of goods'],
+      ['Parts and assembly', neg(fy('cogs_p')),'sub'], ['Fulfilment and postage', neg(fy('cogs_t')),'sub'], ['Warranty repairs and swaps', neg(fy('cogs_w')),'sub'], ['Magazine print and post', neg(fy('cogs_m')),'sub'],
+      ['Gross profit', fy('gp'),'k'],
+      ['Operating costs'],
+      ['General and admin', neg(fy('x_ga')),'sub'], ['Certification and launch', neg(fy('x_cert')),'sub'], ['Development: study, legal', neg(fy('x_dev')),'sub'], ['IP: patent, designs, trade marks', neg(fy('x_ip')),'sub'],
+      ['Prototype parts', neg(fy('x_proto')),'sub'], ['Pilot units built (lent free)', neg(fy('x_pilfree')),'sub'], ['Ohm Stone lip-reading trials', neg(fy('x_trial')),'sub'],
+      ['Makerversity and meeting rooms', neg(add(fy('x_rooms'),fy('x_rent'))),'sub'],
+      ['Founder salaries', neg(fy('pay_found')),'sub'], ['Optimisation hire', neg(fy('pay_hire')),'sub'], ['Intern', neg(fy('pay_int')),'sub'],
+      ['Employer NI and pension', neg(add(fy('x_ni'),fy('x_pen'))),'sub'],
+      ['Customer acquisition costs (CAC)', neg(add(fy('x_mkt'),fy('x_evpre'),fy('x_events'),fy('x_evc'))),'t'],
+      ['Placement CAC budget', neg(fy('x_evpre')),'sub'], ['Paid customers × CAC', neg(fy('x_events')),'sub'], ['Experience events after launch', neg(fy('x_evc')),'sub'], ['Print and online', neg(fy('x_mkt')),'sub'],
+      ['Total operating costs', neg(fy('opex')),'t'],
+      ['EBITDA', fy('ebitda'),'k'],
+      ['Less depreciation', neg(fy('dep')),'sub'], ['Add grants and prizes', fy('grant'),'sub'], ['Less charitable donations', neg(fy('don')),'sub'], ['Profit before tax', fy('pbt'),'t'], ['Less corporation tax', neg(fy('tax')),'sub'],
+      ['Net profit', fy('np'),'k']];
+  } else if (stab==='cf') {
+    sub = 'Money in positive, money out in brackets. Receipts include VAT.';
+    const close = o.fy.close, start = [0, ...close.slice(0,4)];
+    const ops = add(fy('ocf'),fy('grant')), fin = add(fy('ff'),fy('br'),fy('seis'));
+    rows = [['Cash at start of year', start,'t',null,'start'],
+      ['Operations'],
+      ['Received from customers', fy('rec'),'sub'], ['Grants and prizes', fy('grant'),'sub'], ['Paid for stock', fy('buy'),'sub'], ['Fulfilment, postage, warranty, magazine print', fy('pay_t'),'sub'],
+      ['People: pay, NI, pension', fy('x_pay'),'sub'], ['Other operating costs', add(fy('opex'),neg(fy('x_pay'))),'sub'], ['Charitable donations', fy('don'),'sub'],
+      ['VAT paid on purchases', fy('vat_in'),'sub'], ['VAT settled with HMRC', fy('vat_set'),'sub'], ['Corporation tax paid', fy('taxp'),'sub'],
+      ['Net cash from operations', ops,'t'],
+      ['Investing'], ['Equipment and tooling', fy('capex'),'sub'],
+      ['Financing'], ['Friends and family', fy('ff'),'sub'], ['Pre-seed (SEIS)', fy('br'),'sub'], ['Seed (SEIS)', fy('seis'),'sub'], ['Net cash from financing', fin,'t'],
+      ['Net change in cash', fy('ncf'),'t'],
+      ['Cash at end of year', close,'k',null,'end']];
+  } else {
+    sub = 'At 30 June each year. What HERD owns, owes and has been given.';
+    const fe = key => FYL.map((f,i) => { const k = o.r.fy.lastIndexOf(2027+i); return o.r[key][k]; });
+    const ta = add(fe('close'),fe('bs_deb'),fe('bs_inv'),fe('bs_vatr'),fe('bs_fa')), tl = add(fe('bs_vatp'),fe('bs_tax')), eq = add(fe('bs_sh'),fe('bs_re'));
+    rows = [['Assets'], ['Cash', fe('close'),'sub'], ['Owed by customers', fe('bs_deb'),'sub'], ['Stock', fe('bs_inv'),'sub'], ['VAT due back', fe('bs_vatr'),'sub'], ['Equipment and tooling', fe('bs_fa'),'sub'],
+      ['Total assets', ta,'t'],
+      ['Liabilities'], ['VAT owed to HMRC', fe('bs_vatp'),'sub'], ['Corporation tax owed', fe('bs_tax'),'sub'], ['Total liabilities', tl,'t'],
+      ['Net assets', add(ta,neg(tl)),'k'],
+      ['Equity'], ['Share capital (friends and family, pre-seed, seed)', fe('bs_sh'),'sub'], ['Profit (loss) to date', fe('bs_re'),'sub'],
+      ['Total equity', eq,'k'],
+      ['Check: net assets less equity', add(ta,neg(tl),neg(eq)),'sub']];
+  }
+  $('stsub').textContent = sub;
+  document.querySelectorAll('#sttabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t===stab));
+  const f0 = stab==='sum' ? gbp : num;
+  const noT = stab==='bs';
+  $('yeartbl').innerHTML = `<thead><tr><th>${stab==='sum'?'':'£'}</th>${FYL.map(f=>`<th>${f}</th>`).join('')}${noT?'':'<th>Total</th>'}</tr></thead><tbody>` +
+    rows.map(([n,a,c,f,t]) => {
+      if (!a) return `<tr><td class="h" colspan="${noT?6:7}">${n}</td></tr>`;
+      const fmtv = f || f0, T = t==='start' ? a[0] : t==='end' ? a[4] : (typeof t==='number' || t===null) ? t : tot(a.map(v => v||0));
+      return `<tr class="${c||''}"><td>${c==='k'?`<span class="hl">${n}</span>`:n}</td>${a.map(v=>`<td class="${v!=null&&v<-0.5?'neg':''}">${fmtv(v)}</td>`).join('')}${noT?'':`<td class="${T!=null&&T<-0.5?'neg':''}">${fmtv(T)}</td>`}</tr>`;
+    }).join('') + '</tbody>';
+}
+document.querySelectorAll('#sttabs button').forEach(b => b.addEventListener('click', () => { stab = b.dataset.t; yearTable(last); }));
+const navLinks = [...document.querySelectorAll('.nav a')];
+const navIO = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }); }, {rootMargin: '-40% 0px -55% 0px'});
+navLinks.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) navIO.observe(t); });
+const jumpIO = new IntersectionObserver(es => { document.querySelector('.jump').style.visibility = es[0].isIntersecting ? 'hidden' : ''; }); jumpIO.observe($('levers'));
+function revRows(o){
+  const F = ['FY28','FY29','FY30','FY31'], R = o.P.ret;
+  const net = (q,i) => o.fy['g_'+q][i]*(1-(1-o.prod[q].dir)*o.prod[q].cut)*(1-R);
+  const tot = i => net('ohm',i)+net('ttb',i)+net('tth',i)+o.fy.tix[i]+o.fy.mag[i];
+  const max = Math.max(1, ...[1,2,3,4].map(tot));
+  $('revrows').innerHTML = F.map((f,j) => { const i = j+1, parts = [[net('ohm',i),'var(--mag)'],[net('ttb',i),'var(--cyan)'],[net('tth',i),'var(--yel)'],[o.fy.tix[i],'var(--ink)'],[o.fy.mag[i],'var(--mute)']];
+    return `<span>${f}</span><div class="track">${parts.map(([v,cl])=>`<i style="width:${100*v/max}%;background:${cl}"></i>`).join('')}</div><span class="v">${gbk(tot(i))}</span>`; }).join('');
+}
+function sumFy(o,key){ return o.r[key].reduce((s,v,k)=>s+(o.r.fy[k]===2031?v:0),0); }
+function unitRows(o){
+  const names = {ohm:'Ohm Stone', ttb:'Hearth Stone B2B', tth:'Hearth Stone home'}, max = Math.max(1, ...Object.values(o.con).map(c=>Math.abs(c.total)));
+  $('unitrows').innerHTML = Object.entries(o.con).map(([q,c]) => `<span>${names[q]}</span><div class="track"><i class="grad" style="width:${100*Math.max(0,c.total)/max}%;background-size:${c.total>0?(100*max/c.total):100}% 100%"></i></div><span class="v">${gbp(c.total)}</span>`).join('');
+  const fixed = -(o.fy.opex[4] - sumFy(o,'x_events'));
+  const mix = o.fy.units[4] ? (o.con.ohm.total*sumFy(o,'u_ohm')+o.con.ttb.total*sumFy(o,'u_ttb')+o.con.tth.total*sumFy(o,'u_tth'))/o.fy.units[4] : 0;
+  const cac31 = o.fy.units[4] > 0 ? -(sumFy(o,'x_mkt')+sumFy(o,'x_evpre')+sumFy(o,'x_events')+sumFy(o,'x_evc'))/o.fy.units[4] : 0;
+  $('unitnote').textContent = (o.fy.units[4] > 0 ? `CAC = customer acquisition spend ÷ customers won: ${gbp(cac31)} a customer in FY31. Each figure above already takes off ${gbp(S.cac*(1-S.prpct))} of CAC (£${r0(S.cac)} × the ${pct(1-S.prpct)} who aren't from PR) and ${pct(S.war)} warranty claims. ` : '') + (mix > 0 ? `FY31 fixed costs of ${gbk(fixed)} need about ${Math.round(fixed/mix).toLocaleString('en-GB')} units a year at this mix. The plan sells ${Math.round(o.fy.units[4]).toLocaleString('en-GB')}.` : '');
+}
+
+const UK = ['ohm1','ohm2','ohm3','ttb1','ttb2','ttb3','tth3'], PK = ['pOhm','pTTB','pTTH'];
+const mul = (keys, f) => Object.fromEntries(keys.map(k => [k, x => x*f]));
+const y3 = (s,f) => r0((s.ohm3+s.ttb3+s.tth3)*f)+' units in yr 3';
+const pr = (s,f) => 'Ohm £'+r0(s.pOhm*f)+', Hearth Stone £'+r0(s.pTTB*f);
+const DRIVERS = [
+  ['Units sold', mul(UK,0.5), mul(UK,1.5), s=>y3(s,0.5), s=>y3(s,1.5)],
+  ['Founder salaries', {fsal:x=>x+10000}, {fsal:x=>Math.max(0,x-10000)}, s=>'£'+(s.fsal+10000)/1000+'k each', s=>'£'+Math.max(0,s.fsal-10000)/1000+'k each'],
+  ['Optimisation hire', {sal:x=>x+10000}, {sal:()=>0}, s=>'£'+(s.sal+10000)/1000+'k', 'no hire'],
+  ['Launch date', {delay:x=>x+6}, {delay:x=>Math.max(0,x-3)}, s=>idxLabel(21+s.delay+6), s=>idxLabel(21+Math.max(0,s.delay-3))],
+  ['Prices', mul(PK,0.85), mul(PK,1.15), s=>pr(s,0.85), s=>pr(s,1.15)],
+  ['Returns refunded', {ret:()=>0.25}, {ret:()=>0.02}, '25%', '2%'],
+  ['Willingness to pay', {wtp:x=>Math.max(0,x-0.1)}, {wtp:x=>x+0.1}, s=>pct(Math.max(0,s.wtp-0.1))+' buy', s=>pct(s.wtp+0.1)+' buy'],
+  ['PR and earned media', {prpct:()=>0}, {prpct:x=>Math.min(1,x+0.2)}, 'none', s=>pct(Math.min(1,s.prpct+0.2))+' of customers'],
+  ['Cash timing', {atwM:x=>x+4, sellM:x=>x+2}, {atwM:x=>Math.max(0,x-2), sellM:x=>Math.max(0,x-1)}, s=>'AtW '+(s.atwM+4)+' mo, sellers '+(s.sellM+2), s=>'AtW '+Math.max(0,s.atwM-2)+' mo, sellers '+Math.max(0,s.sellM-1)],
+  ['Unit cost', {costX:x=>x*1.25}, {costX:x=>x*0.75}, s=>costs(s.costX*1.25), s=>costs(s.costX*0.75)],
+  ['Certification', {oneoffX:x=>x*1.25}, {oneoffX:x=>x*0.75}, s=>kk(ONEOFF_T*s.oneoffX*1.25), s=>kk(ONEOFF_T*s.oneoffX*0.75)],
+  ['CAC per customer', {cac:x=>x*2}, {cac:x=>x/2}, s=>'£'+r0(s.cac*2), s=>'£'+r0(s.cac/2)],
+  ['Placement CAC budget', {mktPlace:x=>x+6000}, {mktPlace:x=>Math.max(0,x-6000)}, s=>kk(s.mktPlace+6000), s=>kk(Math.max(0,s.mktPlace-6000))],
+  ['Sellers’ cut', {cutOhm:()=>0.4}, {cutOhm:()=>0.2}, '40%', '20%'],
+  ['Grants', {grantX:()=>0}, {grantX:x=>Math.max(1,x*2)}, '£0', s=>kk(GRANT_T*Math.max(1,s.grantX*2))],
+  ['Seed round', {seis:()=>0}, {seis:x=>Math.max(x,250000-S.bridge)}, '£0', s=>'£'+Math.max(s.seis,250000-s.bridge)/1000+'k']
+];
+function tornado(){
+  const val = o => metric==='need' ? -o.need : o[metric];
+  const base = val(last);
+  const ap = d => { const s = Object.assign({}, S); for (const k in d) s[k] = d[k](S[k]); return run(toModel(s)); };
+  const res = DRIVERS.map(([n,lo,hi,ll,hl]) => { ll = typeof ll==='function' ? ll(S) : ll; hl = typeof hl==='function' ? hl(S) : hl; const a = val(ap(lo))-base, b = val(ap(hi))-base;
+    const worse = a <= b ? {v:a,t:ll} : {v:b,t:hl}, better = a <= b ? {v:b,t:hl} : {v:a,t:ll}; return {n, worse, better}; })
+    .sort((p,q) => (q.better.v-q.worse.v)-(p.better.v-p.worse.v));
+  const max = Math.max(1, ...res.map(d => Math.max(Math.abs(d.worse.v), Math.abs(d.better.v))));
+  const show = v => Math.abs(v) < 500 ? 'no change' : (v>0?'+':'')+gbk(v);
+  $('tor').innerHTML = `<span class="torh">Assumption</span><span class="torh" style="text-align:right">If it goes badly</span><span></span><span></span><span class="torh">If it goes well</span>` + res.map(d => `<span>${d.n}</span>
+    <span class="tv l"><b>${show(Math.min(0,d.worse.v))}</b><small>${d.worse.t}</small></span>
+    <span class="bl"><i style="width:${100*Math.abs(Math.min(0,d.worse.v))/max}%"></i></span>
+    <span class="br"><i style="width:${100*Math.max(0,d.better.v)/max}%"></i></span>
+    <span class="tv"><b>${show(Math.max(0,d.better.v))}</b><small>${d.better.t}</small></span>`).join('');
+}
+function scenTable(){
+  const outs = SCN.map(n => run(toModel(Object.assign({}, S, scenVals(n)))));
+  const rows = [['Cash runs out', o=>o.dieDate?ml(o.dieDate):'never', o=>!!o.dieDate], ['Lowest cash', o=>gbk(o.lowcash), o=>o.lowcash<-0.5], ['Month of the low', o=>ml(o.lowDate)], ['Cash at June 2031', o=>gbk(o.endcash), o=>o.endcash<0], ['Money needed', o=>gbk(o.need)],
+    ['Break-even', o=>o.beDate?ml(o.beDate):'not by 2031'], ['FY31 revenue', o=>gbk(o.fy.rev[4])], ['FY31 EBITDA', o=>gbk(o.fy.ebitda[4]), o=>o.fy.ebitda[4]<0], ['First donation', o=>o.donDate?ml(o.donDate):'not by 2031']];
+  $('sctbl').innerHTML = `<thead><tr><th></th>${SCN.map(n=>`<th>${n}${n==='Average'?' (chosen)':''}</th>`).join('')}</tr></thead><tbody>` + rows.map(([n,f,b]) => `<tr><td>${n}</td>${outs.map(o=>`<td class="${b&&b(o)?'neg':''}">${f(o)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  const [w, a, b, l] = outs;
+  $('chosen').innerHTML = `<h3>Chosen scenario: Average</h3><ol class="via">
+    <li>It is the only case built entirely from our evidence: Nick's cost reports, Makerversity's price, gov.uk payroll rates and the market sizing SOM, capped at what our channels can deliver (Ohm Stone about 200 a year).</li>
+    <li>It holds without heroics: cash ${a.dieDate ? 'runs out in '+ml(a.dieDate) : 'never goes below zero'}, it needs ${gbk(a.need)} of outside money against £250k of SEIS, and EBITDA ${a.beDate ? 'turns positive in '+ml(a.beDate) : 'is still negative in FY31'}.</li>
+    <li>Worst is the stress test, not the plan: ${w.dieDate ? 'cash runs out in <b>'+ml(w.dieDate)+'</b>' : 'cash holds'}, so we watch the early warnings below and cut the hire first.</li>
+    <li>Best (${gbk(b.endcash)} at June 2031) and Larger SOM (${gbk(l.endcash)}) are upside. They need audiology referrals at a scale we haven't proven, so we don't spend against them.</li></ol>`;
+}
+const SOM = {base:{ohm:2610, ttb:268, tth:600}, high:{ohm:14247, ttb:1208, tth:2400}};
+const r10 = v => Math.round(v/10)*10;
+const RISKS = [
+  ['Sales come in at half the plan', 'Pilots convert badly; audiologists don’t refer', 0.30, s => Object.assign(s, Object.fromEntries(UK.map(k => [k, s[k]*0.5]))), 'Pilot feedback and paid conversions, Q3 2027', 'Cut the hire; push Hearth Stone B2B, the best earner per unit'],
+  ['Launch slips 6 months', 'Certification retest or tooling delay', 0.30, s => Object.assign(s, {delay: s.delay+6}), 'Pre-compliance test results, Jun 2027', 'Pre-compliance early; certify Hearth Stone first'],
+  ['Returns at 25%, not 5%', 'Users expect a hearing aid', 0.20, s => Object.assign(s, {ret: 0.25}), 'Pilot return rate, Q3 2027', 'Clear claims on the box; trial period through audiologists'],
+  ['Certification costs 25% over', 'A failed test and retest', 0.35, s => Object.assign(s, {oneoffX: s.oneoffX*1.25}), 'Test house quotes, spring 2027', 'Use the pre-certified nRF5340 module; get fixed quotes'],
+  ['Prices have to drop 15%', 'Buyers compare Hearth Stone with Roger Select', 0.25, s => Object.assign(s, Object.fromEntries(PK.map(k => [k, s[k]*0.85]))), 'Willingness to pay at the pilots, Q3 2027', 'Sell the B2B case: one Hearth Stone serves a whole meeting room'],
+  ['Hire costs £50k, not £40k', 'Tight engineering market', 0.30, s => Object.assign(s, {sal: 50000}), 'Salary benchmarks, spring 2029', 'Hire later or part time; an RAEng fellowship covers a founder'],
+  ['Unit cost 25% over', 'Parts prices at low volumes', 0.30, s => Object.assign(s, {costX: s.costX*1.25}), 'Pilot build invoices, Apr to Jun 2027', 'Move to assembled boards sooner'],
+  ['CAC doubles', 'Referrals and PR don’t come, so we buy every customer with ads', 0.30, s => Object.assign(s, {cac: s.cac*2}), 'Cost per sale on the first paid ads, Jul to Sep 2028', 'Lean on audiology and lipreading class referrals; more events, fewer ads'],
+  ['No grants won', 'All 24 applications fail', 0.20, s => Object.assign(s, {grantX: 0}), 'WE Innovate (Dec 2026), RNID (Feb 2027), UnLtd (Mar 2027) results', 'Bring friends and family money forward or raise a small angel round earlier']
+];
+function checkList(o){
+  const r = o.r, FYI = [2027,2028,2029,2030,2031].map(fy => r.fy.lastIndexOf(fy));
+  let bs = 0, cf = 0, pl = 0, cum = 0, np = 0;
+  for (let k = 0; k < r.close.length; k++) { cum += r.ncf[k]; np += r.np[k];
+    if (FYI.includes(k)) { const ta = r.close[k]+r.bs_deb[k]+r.bs_inv[k]+r.bs_vatr[k]+r.bs_fa[k], tl = r.bs_vatp[k]+r.bs_tax[k], eq = r.bs_sh[k]+r.bs_re[k];
+      bs = Math.max(bs, Math.abs(ta-tl-eq)); cf = Math.max(cf, Math.abs(cum-r.close[k])); pl = Math.max(pl, Math.abs(np-r.bs_re[k])); } }
+  const hi = scen === 'Best' || scen === 'Larger SOM', som = hi ? SOM.high : SOM.base, which = hi ? 'high case, for '+scen : 'base case';
+  const u = o.units3;
+  const over = [['Ohm Stone', 'ohm'], ['Hearth Stone B2B', 'ttb'], ['Hearth Stone home', 'tth']].filter(([, q]) => Math.round(u[q]) > r10(som[q]));
+  const seisT = S.bridge + S.seis;
+  return [
+    {ok: bs < 1, t: 'Balance sheet balances at every year end (assets = liabilities + equity)', d: bs < 1 ? 'Out by £0' : 'Out by '+gbp(bs)},
+    {ok: cf < 1, t: 'Cash at each year end in the cash flow matches cash on the balance sheet', d: cf < 1 ? 'Matches' : 'Out by '+gbp(cf)},
+    {ok: pl < 1, t: 'Profit in the P&L adds up to profit to date on the balance sheet', d: pl < 1 ? 'Matches' : 'Out by '+gbp(pl)},
+    {ok: !over.length, t: 'Units sold over 3 years stay within the market sizing SOM ('+which+', to the nearest 10)', d: over.length ? over.map(([n, q]) => `${n}: ${r0(u[q])} sold vs ${r0(r10(som[q]))} SOM`).join('; ') : `Ohm Stone ${r0(u.ohm)} of ${r0(r10(som.ohm))}, Hearth Stone B2B ${r0(u.ttb)} of ${r0(r10(som.ttb))}, home ${r0(u.tth)} of ${r0(r10(som.tth))}`},
+    {ok: seisT <= 250000, t: 'SEIS raised stays within the £250k cap', d: gbk(seisT)+' of £250k'}
+  ];
+}
+function viability(o){
+  const holds = !o.dieDate, prof = o.fy.ebitda[4] > 0 && !!o.beDate, ok = holds && prof;
+  const v = $('verdict'); v.textContent = ok ? 'Yes, on these settings' : 'Not on these settings'; v.className = 'verdict ' + (ok ? 'ok' : 'no');
+  const vc = $('vchip'); if (vc) { vc.textContent = (ok ? 'Viable on these settings' : 'Not viable on these settings') + ': see why'; vc.className = 'vchip ' + (ok ? 'ok' : 'no'); }
+  const w = run(toModel(Object.assign({}, S, scenVals('Worst')))), b = run(toModel(Object.assign({}, S, scenVals('Best'))));
+  const npAll = o.r.np.reduce((s, x) => s + x, 0);
+  const fixed = -(o.fy.opex[4] - sumFy(o, 'x_events'));
+  const mix = o.fy.units[4] ? (o.con.ohm.total*sumFy(o,'u_ohm')+o.con.ttb.total*sumFy(o,'u_ttb')+o.con.tth.total*sumFy(o,'u_tth'))/o.fy.units[4] : 0;
+  const pts = [
+    holds ? `Cash never runs out. The lowest point is ${gbk(o.lowcash)} in ${ml(o.lowDate)}, and cash ends June 2031 at <b>${gbk(o.endcash)}</b>.`
+          : `Cash runs out in <b>${ml(o.dieDate)}</b> and falls to ${gbk(o.lowcash)} by ${ml(o.lowDate)}. That gap has to be funded first.`,
+    prof ? `EBITDA is positive every month from <b>${ml(o.beDate)}</b>. FY31 revenue is ${gbk(o.fy.rev[4])} and EBITDA ${gbk(o.fy.ebitda[4])} (${pct(o.fy.ebitda[4]/o.fy.rev[4])} margin).`
+         : `EBITDA is still negative in FY31 (${gbk(o.fy.ebitda[4])}), so the business doesn't yet pay for itself.`,
+    `Outside money needed: ${gbk(o.need)}. Raised: ${gbk(o.raised)} from the pre-seed, the seed round, friends and family and weighted grants.`,
+    `Each Hearth Stone B2B earns ${gbp(o.con.ttb.total)} after sellers, refunds, warranty, CAC and parts; an Ohm Stone ${gbp(o.con.ohm.total)}; a home Hearth Stone ${gbp(o.con.tth.total)}.` + (mix > 0 ? ` FY31 fixed costs need about ${r0(fixed/mix)} units a year; the plan sells ${r0(o.fy.units[4])}.` : ''),
+    `Profit across the whole plan to June 2031: ${gbk(npAll)}. Worst ${w.dieDate ? 'runs out of cash in <b>'+ml(w.dieDate)+'</b>' : 'never runs out of cash'} and ends at ${gbk(w.endcash)}; Best ends at ${gbk(b.endcash)}.`,
+    o.donDate ? `We can start giving to deaf and hard of hearing charities in ${ml(o.donDate)}: ${gbk(o.donTot)} by June 2031.` : `No charitable donation before June 2031: we give only once a year makes a profit, profit to date is positive and cash is above ${kk(S.donBuf)}.`
+  ];
+  $('viapoints').innerHTML = pts.map(t => `<li>${t}</li>`).join('');
+  const rs = RISKS.map(([n, why, p, f, warn, act]) => { const o2 = run(toModel(f(Object.assign({}, S)))); return {n, why, p, need: o2.need - o.need, cash: o2.endcash - o.endcash, warn, act}; })
+    .sort((a, c) => c.p*Math.max(0, c.need) - a.p*Math.max(0, a.need));
+  $('risktbl').innerHTML = `<thead><tr><th>What kills us</th><th>Chance</th><th>Extra money needed</th><th>Cash Jun 2031</th><th>How early we'd know</th><th>What we'll do</th></tr></thead><tbody>` +
+    rs.map(x => `<tr><td><b>${x.n}</b><br><small>${x.why}</small></td><td class="n">${pct(x.p)}</td><td class="n">${Math.abs(x.need) < 500 ? 'none' : '+'+gbk(x.need)}</td><td class="n ${x.cash < -500 ? 'neg' : ''}">${Math.abs(x.cash) < 500 ? 'no change' : gbk(x.cash)}</td><td>${x.warn}</td><td>${x.act}</td></tr>`).join('') + '</tbody>';
+  const cl = checkList(o), bad = cl.filter(c => !c.ok).length;
+  $('checklist').innerHTML = cl.map(c => `<li><span class="tag ${c.ok ? 'ok' : 'bad'}">${c.ok ? 'OK' : 'FAIL'}</span><span>${c.t}. <small>${c.d}</small></span></li>`).join('');
+  const btn = $('xlbtn'); if (btn && !btn.dataset.busy) { btn.disabled = bad > 0; btn.textContent = bad ? `Excel blocked: ${bad} check${bad > 1 ? 's' : ''}` : 'Download Excel'; btn.title = bad ? 'See Checks before the Excel export' : ''; }
+}
+function extras(o){
+  const sum = k => o.r[k].reduce((t,v)=>t+v,0), u = o.units3, evn = sum('ev_n'), tix = evn*S.tix, EVC = S.evexp+535;
+  const rows = [['Ohm Stone', gb(S.pOhm), gb(S.pOhm*1.2), r0(u.ohm)+' units', gbk(sum('g_ohm'))],
+    ['Hearth Stone B2B', gb(S.pTTB), gb(S.pTTB*1.2), r0(u.ttb)+' units', gbk(sum('g_ttb'))],
+    ['Hearth Stone home', gb(S.pTTH), gb(S.pTTH*1.2), r0(u.tth)+' units', gbk(sum('g_tth'))],
+    ['Magazine, a year', gb(S.magP), gb(S.magP)+', zero rated', r0(sum('mag_n'))+' subscriptions', gbk(sum('mag'))],
+    ['Event tickets', '£'+(S.tixPrice/1.2).toFixed(2), gb(S.tixPrice), r0(tix)+' tickets, '+r0(evn)+' events', gbk(sum('tix'))]];
+  $('prtbl').innerHTML = `<thead><tr><th>Stream</th><th>Price ex VAT</th><th>Buyer pays</th><th>Sold to June 2031</th><th>Sales</th></tr></thead><tbody>` +
+    rows.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  const cacT = -(sum('x_mkt')+sum('x_evpre')+sum('x_events')+sum('x_evc')), cust = sum('u_tot'), evLoss = sum('tix') - evn*EVC;
+  const be = EVC/(S.tixPrice/1.2), k = o.r.date.indexOf(o.donDate);
+  const L = [
+    ['Events', gbk(evLoss), `Tickets bring ${gbk(sum('tix'))}; ${r0(evn)} events cost ${gbk(evn*EVC)}. An event breaks even at ${r0(Math.ceil(be))} tickets. Events are marketing: the loss is the price of the room.`, evLoss<0],
+    ['Refunds on returns', gbk(sum('ret')), `${pct(S.ret)} of device sales refunded.`, true],
+    ['Warranty repairs and swaps', gbk(sum('cogs_w')), `${pct(S.war)} of units, each a new unit’s parts plus £8 postage.`, true],
+    ['Customer acquisition', gbk(-cacT), `${gbp(cust ? cacT/cust : 0)} a customer across the plan. PR and earned media bring ${r0(sum('u_pr'))} customers free, saving ${gbk(sum('u_pr')*S.cac)}.`, true],
+    ['Owed to us at June 2031', gbk(o.r.bs_deb[NM-1]), `Revenue we've earned but can't spend yet. B2B pays after ${mo(S.invM)}, the ${pct(S.atw)} on Access to Work after ${mo(S.atwM)}; sellers after ${mo(S.sellM)}.`],
+    ['Charitable donations', o.donDate ? gbk(o.donTot) : 'none', o.donDate ? `First gift in ${ml(o.donDate)}: ${pct(S.donPct)} of that year’s profit.` : `Not before June 2031. We give ${pct(S.donPct)} of a year's profit once the year is profitable, profit to date is positive and cash is above ${kk(S.donBuf)}.`]];
+  $('xtbl').innerHTML = `<tbody>` + L.map(([n,v,d,bad]) => `<tr><td><b>${n}</b><br><small>${d}</small></td><td class="${bad?'neg':''}">${v}</td></tr>`).join('') + '</tbody>';
+}
+function ipTable(o){
+  const tot = -o.r.x_ip.reduce((t,v)=>t+v,0), pct = +S.pct;
+  const rows = [
+    ['Trade mark: HERD', 'Classes 9, 16, 41: devices, the magazine, events', 'Jan 2027', '£325', 'Renew in 2037: £365, then every 10 years'],
+    ['Patent: UK', 'How Ohm Stone and Hearth Stone turn speech into touch', 'Apr 2027, before the first event', '£4,275', 'Apr 2029: examination £130 + attorney reply about £1,500. Apr 2031: first renewal £90, then yearly up to £810'],
+    ['Trade mark: Ohm Stone', 'Class 9', 'Apr 2027', '£205', 'Renew in 2037: £245'],
+    ['Trade mark: Hearth Stone', '<span class="warn">At risk: Blizzard owns HEARTHSTONE in classes 9 and 41</span>', 'Apr 2027, after a clearance search', '£205', 'Renew in 2037: £245'],
+    ['Registered designs', 'The shapes of both stones, one application', 'Jun 2027, before pilots go out', '£85', 'Renew Jun 2032: £170, then every 5 years'],
+    ['Patent: international (PCT)', pct ? 'Keeps Europe, the US and others open for 18 more months' : 'Off. Turn on under Costs if we want licensing abroad', 'By Apr 2028', pct ? gbp(pct) : '£0', 'National filings at 30 months not costed: only with a licensing partner']];
+  $('iptbl').innerHTML = `<thead><tr><th>Filing</th><th>What it protects</th><th>We apply</th><th>Cost to apply</th><th>Then</th></tr></thead><tbody>` +
+    rows.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('') + `<tr class="t"><td>Total to June 2031</td><td></td><td></td><td>${gbp(tot)}</td><td>Includes the examination and the first renewal</td></tr></tbody>`;
+}
+const ASSUME = [
+  ['Pilots: 30 Ohm Stone and 10 Hearth Stone, built at Makerversity Apr to Jun 2027, lent free Jul to Sep','Team','pilot sliders'],
+  ['Ohm Stone: 73 / 117 / 198 units, from audiology pilots plus lipreading classes','Team','unit sliders, scenarios, tornado'],
+  ['Hearth Stone B2B from founders’ demos: 40 / 80 / 150','Team','unit sliders, scenarios, tornado'],
+  ['Hearth Stone home: 600 in sales year 3 only','Team','unit slider, scenarios, tornado'],
+  ['Prices ex VAT: Ohm Stone £225, Hearth Stone £299 (B2B and home)','Team','±15%, Worst −10%'],
+  ['Sellers’ cut 30% on audiology and retail sales','Team','20% to 40%'],
+  ['Willingness to pay 20% of people offered (market sizing); every product’s units scale with it','Team','±10 points tornado; price survey and pilots, Q3 2027'],
+  ['Returns refunded 5% (Dermot)','Team','25% in Worst and tornado'],
+  ['Warranty repairs and swaps 3% of units at parts + £8 postage (Nick: 3 to 5%)','Sourced','slider'],
+  ['Unit costs from Nick’s Hearth Stone and Ohm Stone cost reports','Sourced','±25%, Worst +20%'],
+  ['Certification £41.6k from Nick’s reports','Sourced','±25%, Worst +25%'],
+  ['IP: UK patent Apr 2027 (attorney £4k, Dehns £3k to £6k; UKIPO £275), designs £85, trade marks £735; examination and renewals after. UKIPO fees from Apr 2026','Sourced','PCT on/off'],
+  ['Launch Jul 2028, after graduation','Team','6 months late'],
+  ['Makerversity £1,200 a month + VAT for the 3 build months','Sourced','6 months in Worst'],
+  ['CAC: £12k placement budget, then £30 a paid customer from launch. E-commerce average for consumer electronics is $76, about £60 (First Page Sage 2025). CAC = spend ÷ customers won','Team','£60 in Worst; ×2 / ÷2 tornado'],
+  ['PR and earned media bring 20% of customers at no CAC (placeholder)','Team','0% to +20 points tornado'],
+  ['Magazine £69 a year (Mia), 50 / 100 / 200 subscribers and £30 print and post each (placeholders)','Team','sliders; moves with the units lever'],
+  ['Events: £20 tickets, 30 an event; £500 expenses (Phunky Monkey) + £200 mic + £335 BSL','Team','sliders'],
+  ['Cash timing: B2B invoices 1 month, 25% via Access to Work after 4 months, sellers pay after 2 months','Team','cash timing tornado'],
+  ['Larger SOM: units ×3, unit cost −10%, £23k Ohm Stone moulds in Jul 2030 (Nick)','Team','scenario'],
+  ['Charitable donations: 5% of a profitable year, once profit to date is positive and cash is above £50k','Team','sliders'],
+  ['Grants £41k, weighted by chance','Team','none to double'],
+  ['SEIS £250k: £100k pre-seed, £150k seed in Sep 2028. Friends and family £10k from Dec 2026','Team','amount and timing sliders; tornado'],
+  ['Founder salaries £15k each for five, from Jul 2029','Team','±£10k each'],
+  ['Optimisation hire £40k from Jul 2029','Team','no hire to +£10k'],
+  ['VAT registered from Dec 2026, no zero rating','Sourced','not tested']
+];
+$('astbl').innerHTML = `<thead><tr><th>Assumption</th><th>Type</th><th>Tested by</th></tr></thead><tbody>` + ASSUME.map(([a,t,h]) => `<tr><td>${a}</td><td><span class="tag ${t==='Team'?'t':'s'}">${t==='Team'?'team':'sourced'}</span></td><td>${h}</td></tr>`).join('') + '</tbody>';
+
+ctrls.forEach(k => { const el=$(k); if (!el) return; el.addEventListener('input', () => { S[k] = +el.value; if (LEV.includes(k)) scen='Custom'; render(); }); });
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { scen = b.dataset.s; Object.assign(S, scenVals(scen)); render(); }));
+document.querySelectorAll('.tabs button[data-m]').forEach(b => b.addEventListener('click', () => { metric = b.dataset.m; document.querySelectorAll('.tabs button[data-m]').forEach(x=>x.setAttribute('aria-pressed', x===b)); tornado(); }));
+$('reset').addEventListener('click', () => { S = Object.assign({}, BASE); scen='Average'; render(); });
+// ---- Excel export: the spreadsheet with these settings written into its inputs
+const XC = {"lv_units": "B8", "lv_price": "B9", "lv_cost": "B10", "lv_delay": "B11", "lv_grantf": "B12", "lv_ret": "B13", "lv_oneoff": "B14", "lv_rent": "B17", "lv_cac": "B15", "lv_moulds": "B16", "ohm_u1": "C41", "ohm_u2": "D41", "ohm_u3": "E41", "ttb_u1": "C42", "ttb_u2": "D42", "ttb_u3": "E42", "tth_u1": "C43", "tth_u2": "D43", "tth_u3": "E43", "ohm_pil": "F41", "ttb_pil": "F42", "ohm_price": "B41", "ttb_price": "B42", "tth_price": "B43", "ohm_cut": "H41", "tth_cut": "H43", "mkt_place": "B133", "rent_amt": "B132", "t_ws_s": "B26", "fsal": "B167", "fstart": "B169", "sal": "B170", "t_hire": "B33", "bridge_amt": "B184", "bridge_m": "B185", "seis_amt": "B183", "t_seis": "B32", "prpct": "B134", "wtp": "B53", "war": "B75", "mag_p": "B162", "mag_s1": "C163", "mag_s2": "D163", "mag_s3": "E163", "mag_c": "B164", "tixp": "B146", "tix": "B145", "evexp": "B149", "inv_m": "B46", "atw": "B47", "atw_m": "B48", "sell_m": "B49", "don_p": "B189", "don_b": "B190", "ip_pct": "B107"};
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function inflateRaw(u8){ const s = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()); }
+async function readZip(buf){
+  const dv = new DataView(buf), u = new Uint8Array(buf), td = new TextDecoder();
+  let e = buf.byteLength - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = [];
+  for (let i = 0; i < n; i++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = td.decode(u.subarray(p + 46, p + 46 + nl));
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u.slice(ds, ds + csize);
+    out.push({name, data: method === 8 ? await inflateRaw(raw) : raw});
+    p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+function writeZip(files){
+  const te = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const f of files) {
+    const nm = te.encode(f.name), c = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint32(14, c, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(h.buffer), nm, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint32(16, c, true); ch.setUint32(20, f.data.length, true); ch.setUint32(24, f.data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    cen.push(new Uint8Array(ch.buffer), nm);
+    off += 30 + nm.length + f.data.length;
+  }
+  const csz = cen.reduce((s, a) => s + a.length, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csz, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(end.buffer)]);
+}
+function setCell(xml, ref, v){
+  const re = new RegExp('<c r="' + ref + '"([^>]*?)(/>|>[\\s\\S]*?</c>)');
+  const m = xml.match(re); if (!m) throw new Error('cell ' + ref + ' not found');
+  const s = (m[1].match(/\ss="(\d+)"/) || [])[1];
+  const body = typeof v === 'string' ? ` t="inlineStr"><is><t>${esc(v)}</t></is></c>` : ` t="n"><v>${v}</v></c>`;
+  return xml.replace(re, `<c r="${ref}"${s ? ` s="${s}"` : ''}${body}`);
+}
+function exportValues(s){
+  const avg = ref => ref.replace(/^B/, 'D');   // scenario levers: write the Average column
+  const v = {};
+  v[avg(XC.lv_units)] = 1; v[avg(XC.lv_price)] = 1; v[avg(XC.lv_cost)] = s.costX; v[avg(XC.lv_delay)] = s.delay; v[avg(XC.lv_grantf)] = s.grantX;
+  v[avg(XC.lv_ret)] = s.ret; v[avg(XC.lv_oneoff)] = s.oneoffX; v[avg(XC.lv_rent)] = s.rentMonths; v[avg(XC.lv_cac)] = s.cac; v[avg(XC.lv_moulds)] = s.moulds;
+  [['ohm_u1','ohm1'],['ohm_u2','ohm2'],['ohm_u3','ohm3'],['ttb_u1','ttb1'],['ttb_u2','ttb2'],['ttb_u3','ttb3'],['tth_u3','tth3'],['ohm_pil','pilO'],['ttb_pil','pilT'],
+   ['ohm_price','pOhm'],['ttb_price','pTTB'],['tth_price','pTTH'],['ohm_cut','cutOhm'],['tth_cut','cutOhm'],['mkt_place','mktPlace'],['rent_amt','rentAmt'],
+   ['prpct','prpct'],['wtp','wtp'],['war','war'],['mag_p','magP'],['mag_s1','mag1'],['mag_s2','mag2'],['mag_s3','mag3'],['mag_c','magC'],['tixp','tixPrice'],['tix','tix'],['evexp','evexp'],
+   ['inv_m','invM'],['ip_pct','pct'],['atw','atw'],['atw_m','atwM'],['sell_m','sellM'],['don_p','donPct'],['don_b','donBuf'],
+   ['t_ws_s','wsStart'],['fsal','fsal'],['fstart','fstart'],['sal','sal'],['t_hire','hireStart'],['bridge_amt','bridge'],['bridge_m','bridgeM'],['seis_amt','seis'],['t_seis','seisM']]
+    .forEach(([c, k]) => { v[XC[c]] = +s[k]; });
+  v[XC.tth_u1] = 0; v[XC.tth_u2] = 0;
+  return v;
+}
+async function buildXlsx(s, label){
+  const res = await fetch('model.txt'); if (!res.ok) throw new Error('template');
+  const b64 = (await res.text()).trim(), bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const files = await readZip(u.buffer), td = new TextDecoder(), te = new TextEncoder();
+  const wb = td.decode(files.find(f => f.name === 'xl/workbook.xml').data), rels = td.decode(files.find(f => f.name === 'xl/_rels/workbook.xml.rels').data);
+  const rid = wb.match(/<sheet [^>]*name="Inputs"[^>]*r:id="([^"]+)"/)[1];
+  const target = rels.match(new RegExp('<Relationship[^>]*Id="' + rid + '"[^>]*Target="([^"]+)"')) || rels.match(new RegExp('<Relationship[^>]*Target="([^"]+)"[^>]*Id="' + rid + '"'));
+  const path = 'xl/' + target[1].replace(/^\/?xl\//, '');
+  const f = files.find(x => x.name === path); let xml = td.decode(f.data);
+  for (const [ref, val] of Object.entries(exportValues(s))) xml = setCell(xml, ref, val);
+  xml = setCell(xml, 'A2', label);
+  f.data = te.encode(xml);
+  return writeZip(files);
+}
+{
+  const btn = $('xlbtn');
+  const label = () => `Exported from the HERD model page on ${new Date().toLocaleDateString('en-GB')}. The Average column of the scenario levers and the inputs hold the page's settings${scen === 'Custom' ? '' : ' (' + scen + ' case)'}. The Sensitivity tab and the written findings keep the spreadsheet's own runs.`;
+  window.HERD_build = () => buildXlsx(S, label());
+  window.HERD_checks = () => checkList(last);
+  const wire = save => {
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      if (checkList(last).some(c => !c.ok)) { location.hash = 'checks'; return; }
+      btn.dataset.busy = 1; btn.disabled = true; const t = btn.textContent; btn.textContent = 'Building';
+      try {
+        const blob = await buildXlsx(S, label());
+        await save(blob, `HERD_financial_model_${scen === 'Custom' ? 'custom' : scen.toLowerCase()}.xlsx`);
+        btn.textContent = 'Saved';
+      } catch (err) { btn.textContent = err && err.code === 'declined' ? 'Not saved' : 'Could not save'; }
+      setTimeout(() => { delete btn.dataset.busy; btn.textContent = t; btn.disabled = false; render(); }, 2500);
+    });
+  };
+  if (window.claude && window.claude.use) window.claude.use('downloads').then(dl => { if (dl) wire((blob, filename) => dl.save({filename, data: blob})); }).catch(() => {});
+  else wire(async (blob, filename) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); });
+}
+
+render();
+}
+
+</script>
+</body>
+</html>
