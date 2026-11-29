@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/", "destination": "/vercel/index.html" },
-    { "source": "/model.txt", "destination": "/vercel/model.txt" }
-  ]
-}
